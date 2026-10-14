@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import canvasHtml from './totem-canvas.html?raw'
 
+const TOTEM_QR = `${import.meta.env.BASE_URL}totem-qr.png`
+
 function useGateFrame() {
   useEffect(() => {
     document.documentElement.classList.add('is-totem-gate')
@@ -49,7 +51,10 @@ export function TotemPage({ onStart }: { onStart: () => void }) {
           if (target.closest('[data-act="start-experience"]')) onStart()
         }}
       >
-        <div className="totem-canvas-wrap" dangerouslySetInnerHTML={{ __html: canvasHtml }} />
+        <div
+          className="totem-canvas-wrap"
+          dangerouslySetInnerHTML={{ __html: canvasHtml.replaceAll('__TOTEM_QR__', TOTEM_QR) }}
+        />
         <CompactTotem />
       </div>
     </div>
@@ -117,6 +122,14 @@ function CompactTotem() {
             <div>
               <span>Retirada</span>
               <strong>Sala de Apoio do Marketing</strong>
+            </div>
+          </div>
+          <div className="tc-qr">
+            <img src={TOTEM_QR} alt="QR code para saber mais sobre o TOTVS Pay" />
+            <div>
+              <span>Aponte a câmera do celular</span>
+              <strong>Quer saber mais sobre o TOTVS Pay?</strong>
+              <p>É só ler o QR code e levar tudo no seu bolso.</p>
             </div>
           </div>
           <button type="button" className="tc-cta tp-cta" data-act="start-experience">

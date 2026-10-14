@@ -242,6 +242,47 @@ html.is-totem-gate #root { padding-top: 0; }
 .tc-meta div:last-child span { color: #0077b2; }
 .tc-meta strong { display: block; font-size: clamp(12px, 1.8dvh, 16px); line-height: 1.2; }
 
+.tc-qr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 0;
+  padding: 6px 8px 6px 6px;
+  border-radius: 14px;
+  background: #fff;
+  color: #002233;
+}
+
+.tc-qr img {
+  flex: none;
+  width: clamp(48px, 8.4dvh, 84px);
+  height: clamp(48px, 8.4dvh, 84px);
+  image-rendering: pixelated;
+}
+
+.tc-qr div { min-width: 0; }
+.tc-qr span {
+  display: block;
+  font-weight: 700;
+  font-size: clamp(10px, 1.4dvh, 12px);
+  line-height: 1.2;
+  color: #0077b2;
+}
+.tc-qr strong {
+  display: block;
+  font-weight: 900;
+  font-size: clamp(12px, 1.8dvh, 16px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.tc-qr p {
+  margin: 2px 0 0;
+  font-weight: 500;
+  font-size: clamp(10px, 1.4dvh, 12px);
+  line-height: 1.2;
+  color: #405466;
+}
+
 .tc-cta {
   display: flex;
   align-items: center;
