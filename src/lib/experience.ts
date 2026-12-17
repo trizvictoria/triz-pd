@@ -8,12 +8,13 @@ export type ExperienceTarget =
   | 'construcao'
   | 'educacional'
   | 'winthor'
+  | 'rm'
   | 'interesse'
   | 'inicio'
 
 export function experienceRoot() {
   const path = window.location.pathname
-  const nested = path.search(/\/(totvs|construcao|educacional|winthor|interesse)(?:\/|$)/)
+  const nested = path.search(/\/(totvs|construcao|educacional|winthor|rm|interesse)(?:\/|$)/)
   if (nested >= 0) return `${path.slice(0, nested)}/`
   const base = import.meta.env.BASE_URL || '/'
   return base.endsWith('/') ? base : `${base}/`
@@ -42,6 +43,7 @@ export function experienceUrls() {
     construcao: `${root}construcao/`,
     educacional: `${root}educacional/`,
     winthor: `${root}winthor/`,
+    rm: `${root}rm/`,
     interesse: `${root}interesse/`,
     inicio: `${root}#inicio`,
   }
@@ -69,6 +71,10 @@ export function goExperience(target: ExperienceTarget) {
   }
   if (target === 'winthor') {
     window.location.assign(urls.winthor)
+    return
+  }
+  if (target === 'rm') {
+    window.location.assign(urls.rm)
     return
   }
   if (target === 'interesse') {

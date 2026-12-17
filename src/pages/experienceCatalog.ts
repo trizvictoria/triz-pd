@@ -7,6 +7,7 @@ export const EXPERIENCES: Array<{ id: ExperienceTarget; kicker: string; title: s
   { id: 'construcao', kicker: 'Obras', title: 'Construção', text: 'Adiantamento e proposta da obra.' },
   { id: 'educacional', kicker: 'Portal', title: 'Educacional', text: 'Pagamentos no portal do aluno.' },
   { id: 'winthor', kicker: 'ERP', title: 'Winthor', text: 'Recebimentos no fluxo do Winthor.' },
+  { id: 'rm', kicker: 'ERP', title: 'RM', text: 'Link de pagamento no lançamento do Financeiro.' },
   { id: 'suri', kicker: 'WhatsApp', title: 'Suri Shop', text: 'Venda automatizada e assistida.' },
   { id: 'checkout', kicker: 'Pagamento', title: 'Checkout', text: 'A experiência de quem paga.' },
 ]

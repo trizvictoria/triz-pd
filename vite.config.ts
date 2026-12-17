@@ -5,7 +5,7 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
-const experienceDirs = ['construcao', 'educacional', 'interesse', 'suri', 'totvs', 'winthor']
+const experienceDirs = ['construcao', 'educacional', 'interesse', 'suri', 'totvs', 'winthor', 'rm']
 
 function publishExperiences(): Plugin {
   let outDir = path.resolve(root, 'dist')

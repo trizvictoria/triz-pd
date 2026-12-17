@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Lançamento - TOTVS Linha RM</title>
+<style>
+  :root { --banner-h: 28px; --rm-blue: #0f6593; --rm-blue-dark: #0c5478; --cyan: #00dbff; --navy: #002233; --co-btn: #1d3a52; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; font-size: 13px; color: #262626; background: #fff; overflow: hidden; }
+  button { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+
+  /* Faixa de demonstração */
+  .demo-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 12000; height: var(--banner-h); display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--cyan); color: var(--navy); font: 700 12px/16px "DM Sans", system-ui, sans-serif; letter-spacing: .01em; }
+  .demo-banner .switch-slot { position: absolute; left: 8px; top: 0; height: 100%; display: flex; align-items: center; }
+  .demo-banner .restart { position: absolute; right: 10px; top: 4px; height: 20px; padding: 0 10px; border: 0; border-radius: 999px; background: rgba(0,34,51,.12); color: var(--navy); font: 700 11px/20px "DM Sans", sans-serif; cursor: pointer; }
+  .demo-banner .restart:hover { background: rgba(0,34,51,.22); }
+  #pd-product-switch-host .product-switch__toggle { background: rgba(0,34,51,.12) !important; color: var(--navy) !important; width: 22px !important; height: 22px !important; }
+  #pd-product-switch-host .product-switch__toggle:hover, #pd-product-switch-host .product-switch__toggle[aria-expanded="true"] { background: rgba(0,34,51,.24) !important; }
+  #pd-product-switch-host .product-switch__menu { top: calc(100% + 6px) !important; }
+
+  .screen { position: fixed; top: var(--banner-h); left: 0; right: 0; bottom: 0; }
+
+  /* Dica do próximo clique */
+  .hint { position: relative; animation: hint 1.6s ease-in-out infinite; }
+  @keyframes hint { 0%, 100% { box-shadow: 0 0 0 0 rgba(0,219,255,0), 0 0 0 2px rgba(0,219,255,.9); } 50% { box-shadow: 0 0 0 6px rgba(0,219,255,.35), 0 0 0 2px rgba(0,219,255,1); } }
+
+  /* ===== RM ===== */
+  #rm { display: flex; flex-direction: column; background: #fff; min-width: 1100px; }
+  .titlebar { flex: none; height: 40px; display: flex; align-items: stretch; background: var(--rm-blue); color: #fff; }
+  .titlebar .qa { display: flex; align-items: center; gap: 12px; padding: 0 12px 0 10px; }
+  .titlebar .qa svg { display: block; }
+  .titlebar .title { flex: 1; display: flex; align-items: center; justify-content: flex-end; padding-right: 30px; white-space: nowrap; overflow: hidden; font-size: 13.5px; color: #e6f1f7; }
+  .titlebar .sys { width: 162px; display: flex; align-items: center; justify-content: center; background: var(--rm-blue-dark); }
+  .titlebar .win { flex: 1; display: flex; align-items: center; justify-content: flex-end; }
+  .titlebar .win span { width: 46px; height: 40px; display: flex; align-items: center; justify-content: center; opacity: .75; }
+  .tabsbar { flex: none; height: 32px; display: flex; align-items: stretch; background: var(--rm-blue); color: #fff; padding-left: 4px; }
+  .tabsbar .burger { width: 42px; display: flex; align-items: center; justify-content: center; }
+  .tabsbar .tab { padding: 0 15px; display: flex; align-items: center; font-size: 13.5px; border: 0; background: transparent; color: #fff; cursor: default; }
+  .tabsbar .tab[data-ribbon] { cursor: pointer; }
+  .tabsbar .tab[data-ribbon]:hover { background: rgba(255,255,255,.12); }
+  .tabsbar .tab.is-active { background: #f3f3f3; color: #333; }
+  .tabsbar .tab.is-sys { background: var(--rm-blue-dark); }
+  .tabsbar .right { margin-left: auto; display: flex; align-items: center; gap: 14px; padding-right: 10px; }
+
+  .ribbon { flex: none; height: 126px; display: flex; align-items: stretch; background: #f3f3f3; border-bottom: 1px solid #dadada; overflow: hidden; }
+  .rgroup { display: flex; flex-direction: column; padding: 8px 8px 0; border-right: 1px solid #d9d9d9; }
+  .rgroup .rbody { flex: 1; display: flex; gap: 10px; }
+  .rgroup .rlabel { height: 22px; display: flex; align-items: center; justify-content: center; color: #333; font-size: 13px; }
+  .rcol { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+  .ritem { display: flex; align-items: center; gap: 7px; height: 25px; white-space: nowrap; font-size: 13.5px; color: #2b2b2b; padding: 0 3px; border-radius: 2px; }
+  .ritem:hover, .rbig:hover { background: #e3e9ef; }
+  .ritem .caret { font-size: 9px; margin-left: 2px; }
+  .rbig { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding: 8px 4px 0; text-align: center; font-size: 13.5px; line-height: 16px; color: #2b2b2b; border-radius: 2px; min-width: 52px; }
+
+  .doctabs { flex: none; height: 33px; display: flex; align-items: flex-end; gap: 2px; padding-left: 3px; background: #f3f3f3; border-bottom: 1px solid #cfcfcf; }
+  .doctab { height: 30px; display: flex; align-items: center; gap: 14px; padding: 0 8px; background: #e9e9e9; border: 1px solid #cfcfcf; border-bottom: 0; font-size: 13.5px; color: #333; }
+  .doctab.is-on { background: #fff; }
+  .doctab .x { font-size: 12px; color: #555; }
+
+  .work { flex: 1; min-height: 0; display: flex; }
+  .pane { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .tbwrap { flex: none; display: flex; flex-wrap: wrap; align-items: center; background: #fff; border-bottom: 1px solid #ececec; }
+  .tb { flex: none; display: flex; align-items: center; gap: 2px; min-height: 34px; padding: 0 6px; background: #fff; border-bottom: 1px solid #ececec; flex-wrap: wrap; }
+  .tb .ic { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 2px; }
+  .tb .ic:hover { background: #e3e9ef; }
+  .tb .sep { width: 1px; height: 22px; background: #d6d6d6; margin: 0 4px; }
+  .tb .lbl { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px; font-size: 15px; color: #222; background: transparent; border: 0; border-radius: 2px; cursor: default; white-space: nowrap; }
+  .tb button.lbl { cursor: pointer; }
+  .tb button.lbl:hover, .tb button.lbl[aria-expanded="true"] { background: #e3e9ef; }
+  .tb .pages { color: #777; font-size: 14px; padding: 0 4px; }
+  .tb.layout .lbl { font-size: 14px; color: #1a5d8a; }
+  .tb.layout .toggle { width: 30px; height: 28px; display: flex; align-items: center; justify-content: center; background: #cfe0f0; border: 1px solid #a9c4dd; margin-left: -1px; }
+
+  .groupbar { flex: none; height: 38px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; background: #f3f3f3; color: #1a5d8a; font-size: 13px; border-bottom: 1px solid #d0d0d0; white-space: nowrap; overflow: hidden; }
+  .gridwrap { flex: 1; min-height: 0; overflow: auto; background: #fff; border-left: 2px solid #f3f3f3; }
+  table.grid { border-collapse: collapse; table-layout: fixed; }
+  table.grid th { height: 30px; padding: 0 5px; font-weight: 400; text-align: left; color: #1a5d8a; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid #d9d9d9; border-bottom: 1px solid #c9c9c9; background: #fff; }
+  table.grid th.r { text-align: right; }
+  table.grid td { height: 31px; padding: 0 5px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-right: 1px solid #e3e3e3; border-bottom: 1px solid #e6e6e6; background: #fff; }
+  table.grid td.num { text-align: right; }
+  table.grid td.c { text-align: center; }
+  table.grid tr.row { cursor: default; }
+  table.grid tr.row:hover td { background: #f3f6fa; }
+  table.grid tr.row.is-current td { background: #ececec; }
+  table.grid tr.row.is-current td.focus { background: #d4e4f7; box-shadow: inset 0 0 0 1px #6f9fd8; }
+  table.grid tr.row td.lead { background: #fff !important; color: #555; font-size: 10px; text-align: center; padding: 0; }
+  .chk { width: 15px; height: 15px; border: 1px solid #8a8a8a; background: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; vertical-align: middle; }
+  .chk.is-on { border-color: #6b6b6b; }
+  .stat { display: inline-flex; vertical-align: middle; cursor: default; }
+
+  .gridfoot { flex: none; display: flex; flex-direction: column; background: #f3f3f3; border-top: 1px solid #d6d6d6; }
+  .sumrow { height: 44px; overflow: hidden; display: flex; align-items: center; }
+  .sumrow .count { flex: none; width: 60px; height: 30px; margin: 0 0 0 26px; border: 1px solid #ccc; background: #fff; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; font-size: 13px; }
+  .sumrow .sums { position: relative; flex: 1; height: 30px; overflow: hidden; }
+  .sumrow .sums span { position: absolute; top: 0; height: 30px; min-width: 116px; display: flex; align-items: center; padding: 0 6px; border: 1px solid #ccc; background: #fff; font-size: 13px; white-space: nowrap; overflow: hidden; }
+  .hscroll { height: 18px; margin: 0 0 0 4px; display: flex; align-items: center; gap: 4px; font-size: 9px; color: #666; }
+  .hscroll i { flex: none; width: 15px; height: 15px; border: 1px solid #ccc; background: #fff; display: flex; align-items: center; justify-content: center; font-style: normal; }
+  .hscroll b { flex: 1; height: 15px; border: 1px solid #ddd; background: #fff; position: relative; }
+  .hscroll b::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 18%; background: #e4e4e4; }
+  .bottom { height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px 0 4px; gap: 10px; }
+  .liq { display: flex; align-items: center; gap: 14px; font-size: 13.5px; white-space: nowrap; }
+  .liq .fld { width: 120px; height: 24px; border: 1px solid #b7b7b7; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 4px 0 6px; font-size: 13px; }
+  .totals { display: flex; font-size: 13.5px; color: #333; white-space: nowrap; overflow: hidden; }
+  .totals span { padding: 0 8px; border-left: 1px solid #bbb; }
+  .statusbar { flex: none; height: 30px; display: flex; align-items: center; gap: 4px; padding: 0 4px; background: #e9e9e9; border-top: 1px solid #d0d0d0; }
+  .statusbar span { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; background: #dcdcdc; border: 1px solid #c8c8c8; font-size: 13.5px; }
+  .vstrip { flex: none; width: 26px; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 8px; background: #f0f0f0; border-left: 1px solid #d0d0d0; font-size: 12px; color: #333; }
+  .vstrip span { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .vstrip em { writing-mode: vertical-rl; font-style: normal; }
+
+  /* Painel Anexos */
+  .anex { flex: none; width: 47%; min-width: 520px; display: flex; flex-direction: column; border-left: 4px solid #e2e2e2; background: #fff; }
+  .anex .ahead { flex: none; height: 30px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; background: #dfe8f3; font-weight: 700; font-size: 13.5px; }
+  .anex .ahead .x { display: flex; gap: 12px; font-weight: 400; color: #444; }
+  .anex .ahead .x button { border: 0; background: transparent; cursor: pointer; padding: 0 2px; }
+  .anex .atabs { flex: none; height: 32px; display: flex; align-items: flex-end; padding-left: 4px; border-bottom: 1px solid #cfcfcf; background: #fff; }
+  .anex .atabs span { height: 28px; display: flex; align-items: center; padding: 0 14px; border: 1px solid #cfcfcf; border-bottom: 0; background: #fff; font-size: 13.5px; }
+  .linkcell { color: #222; cursor: pointer; }
+  .linkcell:hover { color: #0b5ea8; text-decoration: underline; }
+  tr.row.has-link-focus td.linkcell { background: #d4e4f7 !important; box-shadow: inset 0 0 0 1px #6f9fd8; }
+
+  /* Menus */
+  .ctxmenu { position: fixed; z-index: 60; width: 452px; max-height: calc(100vh - 34px); overflow-y: auto; padding: 4px 0; background: #fff; border: 1px solid #a8a8a8; box-shadow: 2px 3px 8px rgba(0,0,0,.25); font-size: 14px; letter-spacing: .02em; }
+  .ctxmenu .mi { position: relative; display: flex; align-items: center; height: 26px; padding: 0 22px 0 34px; cursor: default; white-space: nowrap; }
+  .ctxmenu .mi:hover { background: #e5ebf5; }
+  .ctxmenu .mi.go { cursor: pointer; }
+  .ctxmenu .mi .sc { margin-left: auto; padding-left: 20px; }
+  .ctxmenu .mi .ar { margin-left: auto; padding-left: 20px; font-size: 10px; }
+  .ctxmenu .mi .lead { position: absolute; left: 8px; top: 4px; }
+  .ctxmenu .ms { height: 1px; margin: 5px 6px 5px 8px; background: #c8c8c8; }
+  #anexMenu { width: auto; min-width: 380px; }
+
+  /* Tooltip */
+  .tip { position: fixed; z-index: 80; padding: 4px 8px; background: #fff; border: 1px solid #a0a0a0; box-shadow: 2px 2px 4px rgba(0,0,0,.18); font-size: 13px; color: #222; pointer-events: none; white-space: nowrap; }
+
+  /* Janelas */
+  .modal-back { position: absolute; inset: 0; z-index: 40; background: rgba(255,255,255,.01); }
+  .dlg { position: absolute; z-index: 41; left: 50%; top: max(6px, min(190px, calc(100% - 560px))); width: 834px; height: 552px; margin-left: -470px; display: flex; flex-direction: column; background: #f4f4f4; border: 1px solid #bdbdbd; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.28); overflow: visible; }
+  .dlg .cap { flex: none; height: 30px; padding: 0 6px; display: flex; align-items: center; color: #666; font-size: 14px; }
+  .dlg .head { flex: none; position: relative; height: 86px; padding: 4px 22px 0; border-bottom: 1px solid #d6d6d6; }
+  .dlg .head h2 { margin: 0 0 18px; font-size: 14.5px; font-weight: 700; color: #222; }
+  .dlg .head p { margin: 0 0 0 22px; font-size: 13.5px; color: #333; }
+  .dlg .head .logo { position: absolute; right: 12px; top: 34px; display: flex; align-items: center; gap: 4px; color: #1d1d1d; }
+  .dlg .body { position: relative; flex: 1; min-height: 0; padding: 22px 32px; }
+  .dlg .foot { flex: none; height: 62px; display: flex; align-items: center; gap: 16px; padding: 0 18px; border-top: 1px solid #d6d6d6; }
+  .dlg .foot .spacer { flex: 1; }
+  .wbtn { min-width: 90px; height: 28px; padding: 0 12px; background: #fdfdfd; border: 1px solid #adadad; border-radius: 3px; font-size: 14px; color: #1b1b1b; cursor: pointer; }
+  .wbtn:hover { background: #e5f1fb; border-color: #0078d7; }
+  .wbtn.is-default { border-color: #0078d7; box-shadow: inset 0 0 0 1px #0078d7; }
+  .wbtn:disabled { color: #9a9a9a; cursor: default; background: #f4f4f4; border-color: #cfcfcf; box-shadow: none; }
+  .field { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
+  .field label { color: #1b1b1b; }
+  .winput { height: 24px; border: 1px solid #b7b7b7; background: #fff; font: 13.5px "Segoe UI", Tahoma, sans-serif; padding: 0 4px; color: #111; }
+  .winput:focus { outline: 1px solid #0078d7; border-color: #0078d7; }
+  .datebox { position: relative; display: flex; }
+  .datebox .cal { width: 42px; height: 24px; border: 1px solid #b7b7b7; border-left: 0; background: #f4f4f4; display: flex; align-items: center; justify-content: center; gap: 2px; cursor: pointer; }
+  .datebox .cal.is-open, .datebox .cal:hover { background: #cce4f7; border-color: #0078d7; }
+  .calpop { position: absolute; z-index: 5; left: 0; top: 26px; width: 236px; padding: 6px 6px 8px; background: #fff; border: 1px solid #9a9a9a; box-shadow: 2px 3px 8px rgba(0,0,0,.2); font-size: 12.5px; }
+  .calpop .ch { display: flex; align-items: center; justify-content: space-between; height: 24px; padding: 0 4px; }
+  .calpop .ch button { border: 0; background: transparent; cursor: pointer; font-size: 10px; padding: 2px 6px; }
+  .calpop table { width: 100%; border-collapse: collapse; text-align: center; }
+  .calpop th { font-weight: 400; color: #333; height: 20px; }
+  .calpop td { height: 17px; cursor: pointer; padding: 0; }
+  .calpop td:hover { background: #e5f1fb; }
+  .calpop td.o { color: #9a9a9a; }
+  .calpop td.t { outline: 2px solid #3d7fd1; outline-offset: -2px; background: #cfe0f7; }
+  .calpop .today { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 6px; cursor: pointer; }
+  .calpop .today i { width: 28px; height: 12px; border: 1px solid #3d7fd1; }
+  .row2 { display: flex; gap: 10px; }
+  fieldset.wfs { border: 0; border-top: 1px solid #d8d8d8; margin: 0 0 6px; padding: 8px 4px 4px; }
+  fieldset.wfs legend { padding: 0 2px; margin-left: -4px; font-size: 13.5px; color: #1b1b1b; }
+  fieldset.wfs:disabled, fieldset.wfs:disabled legend { color: #8a8a8a; }
+  .radio { display: flex; align-items: center; gap: 8px; min-height: 27px; font-size: 13.5px; }
+  .radio input { margin: 0; width: 15px; height: 15px; accent-color: #0067c0; }
+  .days { display: grid; grid-template-columns: repeat(5, max-content); gap: 6px 22px; padding: 4px 0 6px 24px; }
+  .mini { height: 22px; border: 1px solid #cfcfcf; background: #f7f7f7; padding: 0 4px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; color: #555; }
+  .prog { margin: 132px auto 0; width: 676px; display: grid; grid-template-columns: 82px 1fr; align-items: center; }
+  .prog .bar { height: 26px; border: 1px solid #bcbcbc; background: #e6e6e6; }
+  .prog .bar i { display: block; height: 100%; width: 0; background: #0e7c0e; transition: width .12s linear; }
+  .prog .txt { grid-column: 2; text-align: center; padding-top: 4px; font-weight: 700; font-size: 14px; color: #222; }
+
+  /* Janela Jobs */
+  .jobs { position: absolute; z-index: 41; left: 50%; top: max(6px, min(176px, calc(100% - 530px))); width: 505px; height: 515px; margin-left: -300px; display: flex; flex-direction: column; background: #f0f0f0; border: 1px solid #9fb6cc; box-shadow: 0 8px 26px rgba(0,0,0,.3); }
+  .jobs .jcap { flex: none; height: 28px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; background: #dfe8f3; font-weight: 700; font-size: 13.5px; }
+  .jobs .jcap .w { display: flex; gap: 14px; font-weight: 400; color: #555; }
+  .jobs .jcap .w button { border: 0; background: transparent; cursor: pointer; padding: 0 2px; }
+  .jobs .jtb { flex: none; height: 32px; display: flex; align-items: center; gap: 4px; padding: 0 6px; background: #fff; border-bottom: 1px solid #e1e1e1; font-size: 14px; }
+  .jobs .jtb .sep { width: 1px; height: 20px; background: #d6d6d6; margin: 0 4px; }
+  .jobs .jtabs { flex: none; display: flex; gap: 2px; padding: 8px 8px 0; }
+  .jobs .jtabs button { height: 26px; padding: 0 10px; white-space: nowrap; border: 1px solid #c9c9c9; border-bottom: 0; background: #e8e8e8; font-size: 13.5px; cursor: pointer; }
+  .jobs .jtabs button.is-on { background: #fff; }
+  .jobs .jbody { flex: 1; min-height: 0; margin: 0 8px; padding: 10px; background: #fff; border: 1px solid #c9c9c9; display: flex; flex-direction: column; }
+  .jobs .res { display: grid; grid-template-columns: 58px 1fr; }
+  .jobs .res h3 { margin: 4px 0 10px; font-size: 13.5px; font-weight: 700; }
+  .jobs .stamps { display: grid; grid-template-columns: repeat(3, 1fr); font-size: 12.5px; }
+  .jobs .stamps b { display: block; font-size: 13.5px; line-height: 15px; }
+  .jobs .mtabs { display: flex; gap: 2px; margin-top: 10px; }
+  .jobs .mtabs button { height: 22px; padding: 0 6px; border: 1px solid #c9c9c9; border-bottom: 0; background: #ececec; font-size: 12.5px; cursor: pointer; }
+  .jobs .mtabs button.is-on { background: #fff; }
+  .jobs .mpane { flex: 1; min-height: 0; overflow: auto; padding: 6px; border: 1px solid #c9c9c9; font-size: 12.5px; line-height: 18px; }
+  .jobs .kv { display: grid; grid-template-columns: 150px 1fr; gap: 8px 10px; font-size: 13px; padding: 6px; }
+  .jobs .kv span:nth-child(odd) { color: #555; }
+  .jobs .jfoot { flex: none; height: 52px; display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .jobs .jfoot .wbtn { min-width: 76px; }
+  .jobs .jfoot .ghostw { border-color: transparent; background: transparent; color: #777; }
+
+  /* Caixa de mensagem */
+  .msgbox { position: absolute; z-index: 45; left: 50%; top: 260px; width: 420px; margin-left: -210px; background: #fff; border: 1px solid #9a9a9a; box-shadow: 0 8px 26px rgba(0,0,0,.3); font-size: 13.5px; }
+  .msgbox .mcap { height: 30px; display: flex; align-items: center; padding: 0 10px; color: #444; }
+  .msgbox .mbody { display: flex; gap: 14px; align-items: flex-start; padding: 14px 18px 22px; }
+  .msgbox .mfoot { display: flex; justify-content: flex-end; padding: 10px 14px; background: #f0f0f0; border-top: 1px solid #e0e0e0; }
+
+  /* ===== Checkout ===== */
+  #checkout { display: flex; flex-direction: column; background: #fff; font-family: "Inter", "Segoe UI", Arial, sans-serif; color: #1b1b1f; }
+  .chrome { flex: none; height: 52px; display: flex; align-items: center; gap: 18px; padding: 0 18px; background: #262f3a; color: #d7dde4; }
+  .chrome .url { flex: 1; max-width: 1180px; height: 34px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-radius: 17px; background: #18202a; font-size: 15px; color: #e8edf2; white-space: nowrap; overflow: hidden; }
+  .chrome .back-rm { margin-left: auto; height: 30px; padding: 0 12px; border: 1px solid #4a5868; border-radius: 15px; background: transparent; color: #d7dde4; font: 500 12.5px "Inter", sans-serif; cursor: pointer; }
+  .chrome .back-rm:hover { background: #33404e; }
+  .co-head { flex: none; height: 76px; display: flex; align-items: center; padding: 0 30px; border-bottom: 1px solid #efefef; }
+  .co-head .brand { display: flex; align-items: center; gap: 6px; color: #13161b; }
+  .co-head .brand span { font-size: 22px; font-weight: 400; color: #1b2733; }
+  .co-scroll { flex: 1; min-height: 0; overflow: auto; }
+  .co-main { margin: 0; padding: 80px 160px 80px; display: grid; grid-template-columns: minmax(0, 784px) minmax(0, 624px); justify-content: space-between; gap: 48px; align-items: start; }
+  .card { background: #f8f8f9; border-radius: 16px; box-shadow: 0 1px 3px rgba(16,24,40,.06), 0 1px 2px rgba(16,24,40,.04); padding: 32px 31px; }
+  .card h2 { margin: 0 0 40px; font-size: 24px; font-weight: 600; }
+  .card h3 { margin: 0 0 12px; font-size: 19px; font-weight: 600; }
+  .co-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .co-field label { font-size: 16.5px; font-weight: 500; }
+  .co-input { height: 45px; padding: 0 15px; border: 1px solid #dcdfe3; border-radius: 6px; background: #fff; font: 16.5px "Inter", sans-serif; color: #1b1b1f; width: 100%; }
+  .co-input::placeholder { color: #8b9098; }
+  .co-input:focus { outline: none; border-color: #1d3a52; box-shadow: 0 0 0 3px rgba(29,58,82,.1); }
+  .co-input.is-auto { background: #e8f0fe; }
+  .co-input.is-err { border-color: #e0457b; box-shadow: 0 0 0 1px #e0457b; }
+  .co-err { font-size: 15px; color: #5d6470; margin-top: -2px; }
+  select.co-input { appearance: none; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%23444" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>'); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+  select.co-input:invalid { color: #8b9098; }
+  .co-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .co-phone, .co-cardnum { position: relative; }
+  .co-phone .co-input { padding-left: 50px; }
+  .co-phone .flag { position: absolute; left: 15px; top: 50%; margin-top: -10px; width: 20px; height: 20px; border-radius: 50%; overflow: hidden; }
+  .co-cardnum .brand { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: flex; }
+  .co-section { margin: 10px 0 14px; font-size: 19px; font-weight: 600; }
+  .co-btn { width: 100%; height: 40px; border: 0; border-radius: 6px; background: var(--co-btn); color: #fff; font: 600 16px "Inter", sans-serif; cursor: pointer; }
+  .co-btn:hover { background: #26496a; }
+  .co-btn.is-off { background: #8fa3b3; }
+  .co-btn.is-busy { background: #8fa3b3; cursor: progress; }
+  .order .line { display: flex; justify-content: space-between; font-size: 16.5px; font-weight: 500; margin-top: 4px; }
+  .order .qty { margin: 14px 0 70px; color: #6b7079; font-size: 16.5px; }
+  .order .total { display: flex; justify-content: space-between; font-size: 21px; font-weight: 600; }
+  .idsum { padding: 26px 31px 32px; }
+  .idsum .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 34px; }
+  .idsum .top h2 { margin: 0; color: #6b7079; }
+  .idsum .edit { display: inline-flex; align-items: center; gap: 10px; border: 0; background: transparent; font: 500 16px "Inter", sans-serif; color: #1b2733; cursor: pointer; padding: 6px 4px; }
+  .idsum .cols { display: grid; grid-template-columns: 1fr 1fr; font-size: 16px; line-height: 32px; color: #4a4f57; }
+  .ccard-title { margin: 72px 0 42px 28px; font-size: 22px; font-weight: 600; }
+  .ccard { margin: 0 28px 28px; padding: 26px 28px 8px; background: #f8f8f9; border-radius: 14px; box-shadow: 0 1px 3px rgba(16,24,40,.06); }
+  .ccard .co-input { height: 40px; font-size: 15.5px; }
+  .ccard .co-field label { font-size: 16px; }
+  .pay-wrap { margin: 0 28px; }
+  .ok-head { grid-column: 1 / -1; margin-bottom: -20px; }
+  .ok-head .tick { width: 48px; height: 48px; border-radius: 50%; background: #0aa356; display: flex; align-items: center; justify-content: center; margin-bottom: 30px; }
+  .ok-head h1 { margin: 0; font-size: 21px; font-weight: 600; }
+  .ok-card { padding: 30px 28px 40px; }
+  .ok-card h3 { font-size: 17.5px; margin-bottom: 18px; }
+  .ok-card .cols { display: grid; grid-template-columns: 1fr 1fr; font-size: 15.5px; line-height: 27px; color: #4a4f57; margin-bottom: 64px; }
+  .paid { display: flex; align-items: center; gap: 10px; font-size: 15.5px; line-height: 26px; }
+  .cc-ico { width: 60px; height: 40px; border-radius: 6px; background: #111; position: relative; display: flex; align-items: flex-end; justify-content: flex-end; padding: 5px; }
+  .ok-actions { grid-column: 1; display: flex; gap: 12px; margin-top: -20px; }
+  .ghost { height: 40px; padding: 0 18px; border: 1px solid #c9ced4; border-radius: 6px; background: #fff; font: 600 15px "Inter", sans-serif; color: #1b2733; cursor: pointer; }
+  .ghost:hover { background: #f2f4f6; }
+  @media (max-width: 1300px) { .co-main { padding: 48px 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); } }
+  @media (max-width: 900px) { .co-main { grid-template-columns: 1fr; padding: 24px 16px; } .co-main > .order-col { order: -1; } }
+</style>
+</head>
+<body>
+
+<div class="demo-banner" role="status">
+  <span class="switch-slot"><span id="pd-product-switch-host"></span></span>
+  Conta demo - Experiência TOTVS Pay
+  <button type="button" class="restart" data-act="restart">Recomeçar</button>
+</div>
+
+<!-- ===================== RM ===================== -->
+<section id="rm" class="screen" aria-label="TOTVS Linha RM">
+  <div class="titlebar">
+    <div class="qa" id="qa"></div>
+    <div class="title">Lançamento - TOTVS Linha RM - Serviços&nbsp;&nbsp;Alias: Release_2702 | 1-TOTVS SA</div>
+    <div class="sys">Sistema</div>
+    <div class="win"><span>&#8212;</span><span>&#10063;</span><span>&#10005;</span></div>
+  </div>
+  <div class="tabsbar" id="tabsbar"></div>
+  <div class="ribbon" id="ribbon"></div>
+  <div class="doctabs"><span class="doctab is-on">Lançamento <span class="x">&#10005;</span></span><span class="doctab">Jobs <span class="x">&#10005;</span></span></div>
+
+  <div class="work">
+    <div class="pane" id="lancPane">
+      <div class="tb" id="tb1"></div>
+      <div class="tb" id="tb2"></div>
+      <div class="tb layout" id="tb3"></div>
+      <div class="groupbar"><span>Arraste aqui o cabeçalho de uma coluna para agrupar</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.2"><circle cx="14" cy="10" r="6"/><path d="M9.5 14.5 3 21"/></svg></div>
+      <div class="gridwrap" id="gridwrap">
+        <table class="grid" id="grid">
+          <colgroup id="cols"></colgroup>
+          <thead><tr id="ghead"></tr></thead>
+          <tbody id="gbody"></tbody>
+        </table>
+      </div>
+      <div class="gridfoot">
+        <div class="sumrow"><div class="count" id="selCount">0</div><div class="sums" id="sums"></div></div>
+        <div class="hscroll"><i>&#9664;</i><b></b><i>&#9654;</i></div>
+        <div class="bottom">
+          <div class="liq">Data Líquido: <span class="fld"><span id="liqDate"></span><svg width="26" height="16" viewBox="0 0 26 16"><rect x="2" y="2" width="12" height="12" fill="none" stroke="#777"/><path d="M2 5h12" stroke="#777"/><path d="M18 6l3 3 3-3" fill="none" stroke="#555"/></svg></span></div>
+          <div class="totals" id="totals"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="anex" id="anex" hidden>
+      <div class="ahead">Anexos <span class="x"><button type="button" title="Fixar">&#128204;</button><button type="button" data-act="close-anex" title="Fechar">&#10005;</button></span></div>
+      <div class="atabs"><span>Link de Pagamento</span></div>
+      <div class="tb" id="atb1"></div>
+      <div class="tb layout" id="atb2"></div>
+      <div class="groupbar"><span>Arraste aqui o cabeçalho de uma coluna para agrupar</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.2"><circle cx="14" cy="10" r="6"/><path d="M9.5 14.5 3 21"/></svg></div>
+      <div class="gridwrap">
+        <table class="grid" style="width:100%">
+          <colgroup><col style="width:26px"><col style="width:44px"><col></colgroup>
+          <thead><tr><th></th><th style="text-align:center">[x]</th><th>Link de Pagamento</th></tr></thead>
+          <tbody id="abody"></tbody>
+        </table>
+      </div>
+      <div class="gridfoot">
+        <div class="sumrow"><div class="count" id="aCount">0</div></div>
+        <div class="hscroll"><i>&#9664;</i><b></b><i>&#9654;</i></div>
+      </div>
+    </div>
+
+    <div class="vstrip">
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a5d8a" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg><em>Executar</em></span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a5d8a" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg><em>Central de Recursos</em></span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a5d8a" stroke-width="2"><rect x="5" y="3" width="14" height="18"/></svg><em>Central de Pesquisa</em></span>
+      <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a5d8a" stroke-width="2"><rect x="5" y="3" width="14" height="18"/><path d="M9 8h6M9 12h6"/></svg><em>Pesquisa GED</em></span>
+    </div>
+  </div>
+  <div class="statusbar"><span>&#128421; Sistema</span><span>&#128451; Aplicação</span><span>&#128172; Mensagens</span></div>
+
+  <div class="ctxmenu" id="procMenu" role="menu" hidden></div>
+  <div class="ctxmenu" id="anexMenu" role="menu" hidden></div>
+  <div class="tip" id="tip" hidden></div>
+
+  <div class="modal-back" id="modalBack" hidden></div>
+
+  <!-- Assistente: Gerar Link de Pagamento -->
+  <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-label="Gerar Link de Pagamento" hidden>
+    <div class="cap">Gerar Link de Pagamento</div>
+    <div class="head"><h2 id="dlgTitle"></h2><p id="dlgSub"></p><span class="logo totvs-logo" data-size="62"></span></div>
+
+    <div class="body" data-step="1">
+      <div class="row2" style="gap: 10px; margin-bottom: 18px">
+        <div class="field"><label for="expDate">Data de expiração:</label>
+          <span class="datebox"><input id="expDate" class="winput" style="width: 126px" placeholder="__/__/____" inputmode="numeric" maxlength="10"><span class="cal" id="calBtn" data-act="toggle-cal" title="Calendário"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="12" fill="#fff" stroke="#777"/><path d="M1.5 5.5h13" stroke="#777"/><path d="M4 8h2M7 8h2M10 8h2M4 11h2M7 11h2" stroke="#999"/></svg><svg width="8" height="6" viewBox="0 0 8 6"><path d="M0 0l4 5 4-5z" fill="#444"/></svg></span>
+            <div class="calpop" id="calPop" hidden></div>
+          </span></div>
+        <div class="field"><label for="expTime">Horário de expiração:</label><input id="expTime" class="winput" style="width: 124px; text-align: center" placeholder="__:__" inputmode="numeric" maxlength="5"></div>
+      </div>
+      <div class="field" style="margin-bottom: 18px"><label for="maxInst">Máximo de parcelas:</label><select id="maxInst" class="winput" style="width: 180px"></select></div>
+      <div class="field"><label for="desc">Descrição curta:</label><input id="desc" class="winput" style="width: 214px" maxlength="40"></div>
+    </div>
+
+    <div class="body" data-step="2" style="padding: 6px 10px 0">
+      <fieldset class="wfs" style="border-top: 0; padding-top: 0">
+        <legend>Hora da execução (1ª execução)</legend>
+        <label class="radio"><input type="radio" name="when" value="now" checked> Agora</label>
+        <label class="radio"><input type="radio" name="when" value="at"> Executar em <span class="mini" id="runDate"></span><span class="mini">23:00 &#8661;</span></label>
+        <label class="radio"><input type="radio" name="when" value="demand"> Sob demanda</label>
+      </fieldset>
+      <fieldset class="wfs" id="repeatFs" disabled>
+        <legend>Repetir a execução</legend>
+        <label class="radio"><input type="radio" name="rep" checked> Não repetir</label>
+        <label class="radio"><input type="radio" name="rep"> Todas as semanas, no mesmo horário, no(s) dia(s)</label>
+        <div class="days" id="days"></div>
+        <label class="radio"><input type="radio" name="rep"> Todos os meses, no mesmo horário, no dia <span class="mini" style="margin-left: 30px">15</span></label>
+        <label class="radio"><input type="radio" name="rep"> Diariamente, à cada intervalo (em horas) de <span class="mini" style="margin-left: 20px">12:00 &#8661;</span></label>
+      </fieldset>
+    </div>
+
+    <div class="body" data-step="3">
+      <div class="prog">
+        <svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#1192d4"/><rect x="16.2" y="15" width="3.6" height="12" rx="1" fill="#fff"/><circle cx="18" cy="10.5" r="2.2" fill="#fff"/></svg>
+        <div class="bar"><i id="progBar"></i></div>
+        <div class="txt" id="progTxt">O processo está sendo executado. 0% concluído.</div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <button type="button" class="wbtn" data-act="noop" id="optBtn">Opções</button>
+      <span class="spacer"></span>
+      <button type="button" class="wbtn" data-act="back" id="backBtn">&lt; Voltar</button>
+      <button type="button" class="wbtn" data-act="next" id="nextBtn">Avançar &gt;</button>
+      <button type="button" class="wbtn" data-act="cancel" id="cancelBtn">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Janela Jobs -->
+  <div class="jobs" id="jobs" role="dialog" aria-label="Jobs - Gerar Link de Pagamento" hidden>
+    <div class="jcap"><span id="jobsTitle">Jobs: 119894 - Gerar Link de Pagamento</span><span class="w"><button type="button" title="Maximizar">&#9633;</button><button type="button" data-act="jobs-ok" title="Fechar">&#10005;</button></span></div>
+    <div class="jtb">
+      <span>&#10514;</span><span>&#8593;</span><span>&#8595;</span><span>&#10515;</span><span class="sep"></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5b6b7a" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg><span id="jobsPos">2/19</span><span class="sep"></span>
+      <span>&#128206; Anexos &#9662;</span><span class="sep"></span><span style="color:#1a5d8a">&#9881;</span><span>Processos &#9662;</span>
+    </div>
+    <div class="jtabs"><button type="button" class="is-on" data-jtab="res">Resultado da execução</button><button type="button" data-jtab="ident">Identificação</button><button type="button" data-jtab="proc">Processo</button><button type="button" data-jtab="rec">Recorrência</button></div>
+    <div class="jbody">
+      <div data-jpane="res" style="display:flex;flex-direction:column;flex:1;min-height:0">
+        <div class="res">
+          <svg width="38" height="38" viewBox="0 0 40 40" style="margin: 8px 0 0 10px"><circle cx="20" cy="20" r="20" fill="#11a37f"/><path d="M11 20.5l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <h3>A execução do processo foi concluída com sucesso.</h3>
+            <div class="stamps"><div>Solicitado em:<b id="tsReq"></b></div><div>Iniciado em:<b id="tsIni"></b></div><div>Finalizado em:<b id="tsEnd"></b></div></div>
+          </div>
+        </div>
+        <div class="mtabs"><button type="button" class="is-on" data-mtab="msg">Mensagem</button><button type="button" data-mtab="log">Logs</button></div>
+        <div class="mpane" data-mpane="msg">Link de pagamento gerado com sucesso.</div>
+        <div class="mpane" data-mpane="log" hidden></div>
+      </div>
+      <div data-jpane="ident" class="kv" hidden></div>
+      <div data-jpane="proc" class="kv" hidden></div>
+      <div data-jpane="rec" class="kv" hidden></div>
+    </div>
+    <div class="jfoot"><button type="button" class="wbtn is-default" data-act="jobs-ok" id="jobsOk">OK</button><button type="button" class="wbtn" data-act="jobs-ok">Cancelar</button><button type="button" class="wbtn ghostw" disabled>Salvar</button></div>
+  </div>
+
+  <!-- Caixa de mensagem -->
+  <div class="msgbox" id="msgbox" role="alertdialog" hidden>
+    <div class="mcap">TOTVS Linha RM</div>
+    <div class="mbody"><svg width="32" height="32" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1a7fc1"/><rect x="10.8" y="10" width="2.4" height="8" fill="#fff"/><circle cx="12" cy="6.8" r="1.5" fill="#fff"/></svg><span id="msgText"></span></div>
+    <div class="mfoot"><button type="button" class="wbtn is-default" data-act="msg-ok">OK</button></div>
+  </div>
+</section>
+
+<!-- ===================== Checkout ===================== -->
+<section id="checkout" class="screen" aria-label="Checkout TOTVS Pay" hidden>
+  <div class="chrome">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cfd6dd" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6c7783" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cfd6dd" stroke-width="2"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>
+    <div class="url"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cfd6dd" stroke-width="2"><path d="M4 7h10M4 17h6M18 7h2M14 17h6"/><circle cx="16" cy="7" r="2"/><circle cx="12" cy="17" r="2"/></svg><span id="coUrl"></span></div>
+    <button type="button" class="back-rm" data-act="back-rm">&larr; Voltar ao RM</button>
+  </div>
+  <header class="co-head"><span class="brand"><span class="totvs-logo" data-size="96" data-color="#13161b"></span><span>Pay</span></span></header>
+  <div class="co-scroll" id="coScroll">
+    <main class="co-main" id="coMain"></main>
+  </div>
+</section>
+
+<script>
+(function () {
+  var LOGO = '<path d="M32.4098 8.29325C32.1997 7.52455 31.6978 6.83114 30.9885 6.29886C27.2741 3.50934 22.857 1.42117 18.0515 0.179628C17.5852 0.0594356 17.1031 0 16.6197 0C16.1362 0 15.6541 0.0594356 15.1891 0.179628C10.381 1.42117 5.96389 3.50934 2.25083 6.29886C1.5415 6.83114 1.03823 7.52587 0.82953 8.29325C0.27607 10.3193 0 12.3837 0 14.4468V25.1769C0 27.2413 0.27607 29.3057 0.82953 31.3305C1.03823 32.0992 1.5415 32.7926 2.25083 33.3262C5.96389 36.1144 10.381 38.2039 15.1878 39.4441C15.6541 39.5643 16.1362 39.6238 16.6183 39.6238C17.1005 39.6238 17.5852 39.5643 18.0502 39.4441C22.8557 38.2039 27.2741 36.1144 30.9872 33.3262C31.6965 32.7926 32.1984 32.0992 32.4085 31.3305C32.9619 29.3057 33.238 27.2413 33.238 25.1769V14.4468C33.238 12.3837 32.9619 10.3193 32.4085 8.29325M31.9488 20.5159C31.7612 21.2014 31.3187 21.8221 30.6688 22.3108C28.846 23.6792 26.8355 24.889 24.693 25.9007C22.5518 26.9151 20.2693 27.7366 17.9102 28.3442C17.4901 28.4512 17.0582 28.5067 16.6197 28.5067C16.1811 28.5067 15.7479 28.4525 15.3291 28.3442C12.97 27.7366 10.6875 26.9138 8.54627 25.9007C6.40376 24.8877 4.39334 23.6792 2.57048 22.3108C1.91928 21.8234 1.47677 21.2014 1.29053 20.5159C1.16504 20.0549 1.16504 19.5702 1.29053 19.1092C1.47677 18.4237 1.91928 17.803 2.57048 17.3143C4.39334 15.9459 6.40376 14.7361 8.54627 13.7244C10.6875 12.71 12.97 11.8884 15.3291 11.2796C15.7479 11.1726 16.1811 11.1184 16.6197 11.1184C17.0582 11.1184 17.4914 11.1726 17.9102 11.2796C20.2693 11.8884 22.5518 12.7113 24.693 13.7244C26.8355 14.7374 28.846 15.9459 30.6688 17.3143C31.3187 17.8016 31.7612 18.4224 31.9488 19.1092C32.0743 19.5702 32.0743 20.0549 31.9488 20.5159Z"/><path d="M47.6467 14.0624H42.8095C41.9985 14.0624 41.5493 13.6213 41.5493 12.842V9.87553H58.5534V12.842C58.5534 13.6213 58.1043 14.0624 57.2932 14.0624H52.4561V29.7455H47.6467V14.0624Z"/><path d="M70.9629 25.4424C72.1398 24.9233 72.9825 24.3316 73.9798 23.5603C74.7222 22.9871 75.096 22.2118 75.1871 21.3229C75.3166 20.0628 75.3205 19.5596 75.1871 18.2996C75.0999 17.4556 74.7023 16.6552 73.9798 16.0925C72.9931 15.2776 72.1543 14.6991 70.9629 14.1813C70.5943 14.0189 70.1518 13.9291 69.6816 13.9291C69.2113 13.9291 68.7688 14.0189 68.4016 14.1813C67.2102 14.7004 66.3701 15.2789 65.3847 16.0925C64.6621 16.6552 64.2659 17.4556 64.1774 18.2996C64.0439 19.5596 64.0492 20.0628 64.1774 21.3229C64.2685 22.2118 64.6384 22.9765 65.3847 23.5603C66.3767 24.3382 67.2247 24.9233 68.4016 25.4424C68.7847 25.6062 69.2113 25.6643 69.6816 25.6643C70.1518 25.6643 70.5798 25.6049 70.9629 25.4424ZM66.5457 29.7099C65.1456 29.1657 63.4984 28.331 62.3056 27.4421C60.5686 26.153 59.4855 24.1665 59.2438 22.0189C59.0707 20.4921 59.0707 19.129 59.2438 17.6022C59.4855 15.4546 60.5686 13.4681 62.3056 12.2094C63.4984 11.2901 65.1416 10.4475 66.5457 9.89669C67.514 9.51763 68.5628 9.23102 69.6816 9.23102C70.8004 9.23102 71.8479 9.52027 72.8174 9.89669C74.2347 10.4501 75.8647 11.2901 77.0575 12.2094C78.7945 13.4681 79.8763 15.4546 80.1194 17.6022C80.2911 19.129 80.2911 20.4921 80.1194 22.0189C79.8763 24.1665 78.7945 26.153 77.0575 27.4421C75.8647 28.331 74.2308 29.1618 72.8174 29.7099C71.8162 30.0956 70.8004 30.3914 69.6816 30.3914C68.5628 30.3914 67.547 30.0982 66.5457 29.7099Z"/><path d="M86.9079 14.0624H82.0707C81.2597 14.0624 80.8106 13.6213 80.8106 12.842V9.87553H97.8146V12.842C97.8146 13.6213 97.3655 14.0624 96.5544 14.0624H91.7173V29.7455H86.9079V14.0624Z"/><path d="M107.112 29.0217L101.833 22.2091C101.45 21.727 101.321 21.3004 101.321 20.7047V9.87553H104.813C105.593 9.87553 106.033 10.3008 106.033 11.0973V19.7405C106.033 20.3375 106.161 20.7906 106.544 21.2594L110.064 25.6299L113.429 21.2594C113.784 20.7773 113.94 20.3375 113.94 19.7405V11.0973C113.94 10.3167 114.365 9.87553 115.161 9.87553H118.652V20.7047C118.652 21.3004 118.497 21.7402 118.142 22.2236L112.919 29.0217C112.536 29.5329 112.067 29.7455 111.428 29.7455H108.604C107.951 29.7455 107.497 29.5329 107.114 29.0217"/><path d="M121.751 23.3423H125.449C126.31 23.3423 126.456 23.6369 126.696 24.4558C127.04 25.6233 128.049 26.2375 130.112 26.2375H131.211C133.335 26.2375 134.434 25.5837 134.434 24.2774V23.8469C134.434 23.0451 133.737 22.5248 132.355 22.2738L127.678 21.4272C124.336 20.8328 122.093 19.2452 122.093 16.3197V15.1759C122.093 11.508 125.375 9.41325 129.296 9.41325H131.539C136.232 9.41325 138.876 11.9082 138.876 15.8283H135.133C134.39 15.8283 134.175 15.6514 134.019 15.0411C133.738 13.9449 132.949 13.3928 131.272 13.3928H129.994C128.495 13.3928 127.025 13.8075 127.025 15.16V15.6197C127.025 16.3329 127.663 16.8374 128.971 17.0606L133.857 17.9376C137.108 18.5161 139.365 20.0166 139.365 23.0901V24.2788C139.365 28.2583 135.846 30.2342 131.627 30.2342H129.607C125.019 30.2342 121.752 28.154 121.752 23.3436"/>'
+  document.querySelectorAll('.totvs-logo').forEach(function (el) {
+    var w = +el.getAttribute('data-size') || 80
+    el.innerHTML = '<svg width="' + w + '" height="' + Math.round(w * 39.6238 / 139.365) + '" viewBox="0 0 139.365 39.6238" fill="' + (el.getAttribute('data-color') || 'currentColor') + '" aria-label="TOTVS" role="img">' + LOGO + '</svg>'
+  })
+
+  var $ = function (id) { return document.getElementById(id) }
+  var pad = function (n) { return (n < 10 ? '0' : '') + n }
+  var fmtDate = function (d) { return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() }
+  var fmtTime = function (d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) }
+  var num = function (v) { return v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.') }
+  var money = function (v) { return 'R$ ' + num(v) }
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+  var WEEK = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb']
+  var MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+
+  function ico(kind, size) {
+    size = size || 18
+    var s = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    var m = {
+      doc: '<path d="M6 3h8l4 4v14H6z" stroke="#4d6b85" fill="#fff"/><path d="M9 11h6M9 14h6M9 17h4" stroke="#7fa0bb"/>',
+      people: '<circle cx="9" cy="8" r="3.2" stroke="#4d6b85"/><circle cx="16" cy="9" r="2.6" stroke="#4d6b85"/><path d="M3.5 19c.6-3.4 3-5 5.5-5s4.9 1.6 5.5 5M14 14.3c2.8-.4 5.6.8 6.5 4.7" stroke="#4d6b85"/><circle cx="18.5" cy="18" r="3.2" fill="#2ea043" stroke="#2ea043"/><path d="M18.5 16.4v3.2M16.9 18h3.2" stroke="#fff"/>',
+      table: '<rect x="3.5" y="5" width="17" height="14" stroke="#4d6b85" fill="#fff"/><path d="M3.5 9.5h17M9 9.5V19" stroke="#4d6b85"/>',
+      person: '<circle cx="12" cy="8" r="3.4" stroke="#4d6b85"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6" stroke="#4d6b85"/>',
+      gear: '<circle cx="12" cy="12" r="3" stroke="#4d6b85"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="#4d6b85"/>',
+      chart: '<path d="M4 20V10M9 20V6M14 20v-8M19 20V4" stroke="#4d6b85"/>',
+      eye: '<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z" stroke="#1a7fc1"/><circle cx="12" cy="12" r="2.6" stroke="#1a7fc1"/>',
+      org: '<rect x="9" y="3" width="6" height="4" stroke="#4d6b85"/><rect x="3" y="16" width="6" height="4" stroke="#4d6b85"/><rect x="15" y="16" width="6" height="4" stroke="#4d6b85"/><path d="M12 7v4M6 16v-3h12v3" stroke="#4d6b85"/>',
+      globe: '<circle cx="12" cy="12" r="8.5" stroke="#4d6b85"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17" stroke="#4d6b85"/>',
+      bars: '<path d="M4 20h16M6 20v-9M10 20V7M14 20v-6M18 20V9" stroke="#1a5d8a" stroke-width="2.4"/>',
+      hand: '<path d="M3 14l4-4 5 2 4-1 5 3-4 3-6-1-4 2z" stroke="#4d6b85" fill="#fff"/>',
+      sync: '<path d="M20 12a8 8 0 0 1-14.5 4.6M4 12a8 8 0 0 1 14.5-4.6" stroke="#1a7fc1" stroke-width="2.4"/><path d="M18.7 3v4.6h-4.6M5.3 21v-4.6h4.6" stroke="#1a7fc1" stroke-width="2.4"/>',
+      check: '<circle cx="12" cy="12" r="9" fill="#2ea043" stroke="#2ea043"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.4"/>',
+      lifesaver: '<circle cx="12" cy="12" r="8.5" stroke="#d6453d" stroke-width="2.6"/><circle cx="12" cy="12" r="3.5" stroke="#4d6b85"/>',
+      cockpit: '<rect x="4" y="4" width="16" height="16" rx="2" stroke="#1a5d8a" stroke-width="2"/><path d="M7 9h10M7 13h10" stroke="#1a5d8a" stroke-width="2"/>',
+      help: '<circle cx="12" cy="12" r="10" fill="#1a7fc1" stroke="#1a7fc1"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="17" r=".6" stroke="#fff" stroke-width="1.8"/>',
+      info: '<circle cx="12" cy="12" r="10" fill="#1a7fc1" stroke="#1a7fc1"/><path d="M12 11v6" stroke="#fff" stroke-width="2.6"/><circle cx="12" cy="7.5" r=".7" stroke="#fff" stroke-width="2"/>',
+      link: '<circle cx="12" cy="12" r="10" fill="#1a7fc1" stroke="#1a7fc1"/><path d="M10.5 13.5l3-3M9 12l-1.5 1.5a2.1 2.1 0 0 0 3 3L12 15M15 12l1.5-1.5a2.1 2.1 0 0 0-3-3L12 9" stroke="#fff" stroke-width="1.8"/>',
+      window: '<rect x="3.5" y="4.5" width="17" height="15" stroke="#4d6b85" fill="#fff"/><path d="M3.5 8.5h17" stroke="#1a5d8a" stroke-width="3"/>',
+      lock: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="1" stroke="#4d6b85"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="#4d6b85"/>',
+      exit: '<rect x="4" y="4" width="16" height="16" rx="2" fill="#d6453d" stroke="#d6453d"/><path d="M9 9l6 6M15 9l-6 6" stroke="#fff" stroke-width="2.2"/>',
+      qr: '<rect x="4" y="4" width="6" height="6" stroke="#4d6b85"/><rect x="14" y="4" width="6" height="6" stroke="#4d6b85"/><rect x="4" y="14" width="6" height="6" stroke="#4d6b85"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2" stroke="#4d6b85"/>',
+      card: '<rect x="3" y="6" width="18" height="12" rx="2" stroke="#4d6b85" fill="#fff"/><path d="M3 10h18" stroke="#4d6b85" stroke-width="2.4"/>'
+    }
+    return s + (m[kind] || m.doc) + '</svg>'
+  }
+
+
+  /* ---------- Barra de título ---------- */
+  $('qa').innerHTML =
+    '<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M6 12c2.5-3 9.5-3 12 0-2.5 3-9.5 3-12 0z" fill="#0f6593"/></svg>' +
+    '<svg width="22" height="18" viewBox="0 0 24 20" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="8" cy="6" r="3"/><path d="M2 18c.8-4 3-6 6-6s5.2 2 6 6"/><path d="M17 8l2 2 2-2" /></svg>' +
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>' +
+    '<svg width="22" height="18" viewBox="0 0 26 20" fill="none" stroke="#fff" stroke-width="1.6"><rect x="2" y="2" width="16" height="16" rx="2"/><path d="M6 9l3 3 5-5M20 8l2 2 2-2"/></svg>' +
+    '<svg width="22" height="18" viewBox="0 0 26 20" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 10l7-7 7 7v8H3z"/><path d="M20 8l2 2 2-2"/></svg>' +
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h8v8H8z"/></svg>'
+
+  /* ---------- Abas e ribbon ---------- */
+  var TABS = [
+    ['Cadastros', 'cad'], ['Contas a Pagar / Receber', 'cpr'], ['Movimentações Bancárias'], ['Caixa'], ['Gestão Financeira'], ['Controle Gerencial'], ['Utilitários'], ['Customização'], ['Gestão', null, true], ['Ambiente', 'amb', true]
+  ]
+  var RIBBONS = {
+    cad: [
+      ['Específicos', [['big', 'people', 'Clientes<br>Fornecedores'], ['col', [['doc', 'Tipos Documento'], ['person', 'Tipos Cliente/Fornecedor'], ['table', 'Tabelas Opcionais', 1]]], ['col', [['doc', 'Campos Complementares', 1], ['table', 'Valores de Integração'], ['person', 'Terceiros']]]]],
+      ['Movimento', [['col', [['hand', 'Natureza Orçamentária Financeira'], ['hand', 'Meio de Pagamento']], 1]]],
+      ['Contabilidade', [['big', 'doc', 'Evento<br>Contábil'], ['col', [['gear', 'Centro de Custo'], ['chart', 'Classificação de Centros de Custos'], ['eye', 'Visualizar Tarefas Contábeis']]]]],
+      ['Fiscais', [['col', [['doc', 'Filiais'], ['org', 'Departamentos'], ['bars', 'Municípios']]], ['col', [['globe', 'Países'], ['people', 'Tributos'], [null, 'Mais...', 1]]]]]
+    ],
+    cpr: [
+      ['Operações Financeiras', [['big', 'sync', 'Lançamentos'], ['big', 'doc', 'Faturas'], ['big', 'table', 'Boleto', 1], ['big', 'hand', 'Acordo', 1], ['big', 'doc', 'Ajuste a Valor<br>Presente'], ['col', [['check', 'Baixas Realizadas de Lançamentos'], ['doc', 'Contabilizar Itens de Baixa', 1], ['doc', 'Contabilizar Lançamentos Financeiros']]]]],
+      ['Cobrança Terceirizada', [['col', [['doc', 'Modelo de Negativação / Terceirização'], ['doc', 'Contrato de Serviços'], ['doc', 'Borderô de Negativação / Terceirização']]], ['big', 'table', 'Inclusão<br>de Borderô', 1], ['big', 'doc', 'Retorno', 1], ['col', [[null, 'Mais...', 1]], 1]]],
+      ['TOTVS Pagamento Instantâneo', [['col', [['qr', 'Transações'], ['qr', 'Gerar QrCode PIX'], [null, 'Mais...', 1]]]]],
+      ['Boleto Híbrido', [['col', [['qr', 'Transações'], ['qr', 'Atualizar Transação'], ['qr', 'Registrar Boleto Híbrido Em Lote']]]]]
+    ],
+    amb: [
+      ['Processos', [['col', [['window', 'Gerenciamento de Jobs'], ['window', 'Monitor de Jobs'], ['doc', 'Relatórios Gerados']]], ['big', 'cockpit', 'Cockpit'], ['col', [['lock', 'Segurança de Jobs Fracionáveis']]]]],
+      ['Configuração', [['big', 'lifesaver', 'Diagnóstico<br>do Sistema'], ['big', 'gear', 'Parâmetros', 1]]],
+      ['TOTVS Fluig', [['col', [[null, 'Diagnóstico do Fluig'], [null, 'Fluig OnClick'], [null, 'Processar Fila Identity']]], ['col', [[null, ''], [null, 'Consulta rápida']]]]],
+      ['Ajuda', [['big', 'help', 'Ajuda'], ['big', 'info', 'Sobre'], ['big', 'link', 'Links', 1]]],
+      ['Aparência', [['big', 'window', 'Exibição<br>em Janelas'], ['big', 'window', 'Janelas', 1], ['big', 'window', 'TOTVS<br>News', 1]]],
+      ['Sair', [['col', [['lock', 'Trocar Senha'], ['person', 'Logout / Login'], ['exit', 'Sair']]]]]
+    ]
+  }
+  var caret = '<span class="caret">&#9013;</span>'
+  function renderRibbon(key) {
+    $('ribbon').innerHTML = RIBBONS[key].map(function (g) {
+      var body = g[1].map(function (part) {
+        if (part[0] === 'big') return '<div class="rbig">' + ico(part[1], 36) + '<span>' + part[2] + (part[3] ? '<br>' + caret : '') + '</span></div>'
+        return '<div class="rcol"' + (part[2] ? ' style="justify-content:center;gap:16px"' : '') + '>' + part[1].map(function (it) {
+          return '<div class="ritem">' + (it[0] ? ico(it[0], 17) : '') + it[1] + (it[2] ? caret : '') + '</div>'
+        }).join('') + '</div>'
+      }).join('')
+      return '<div class="rgroup"><div class="rbody">' + body + '</div><div class="rlabel">' + g[0] + '</div></div>'
+    }).join('')
+    document.querySelectorAll('#tabsbar .tab').forEach(function (t) { t.classList.toggle('is-active', t.getAttribute('data-ribbon') === key) })
+  }
+  $('tabsbar').innerHTML = '<span class="burger"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="1" width="12" height="14" rx="1.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M5 5h6M5 8h6M5 11h6" stroke="#fff" stroke-width="1.4"/></svg></span>' +
+    TABS.map(function (t) { return '<button type="button" class="tab' + (t[2] ? ' is-sys' : '') + '"' + (t[1] ? ' data-ribbon="' + t[1] + '"' : '') + '>' + t[0] + '</button>' }).join('') +
+    '<span class="right"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 8l4-4 4 4" fill="none" stroke="#fff" stroke-width="1.6"/></svg><svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="#fff" stroke-width="1.5"><rect x="1" y="1" width="16" height="16"/><path d="M11 1v16M20 7l2 2 2-2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.4 2.4 0 1 1 3.4 2.2c-.7.4-1 .8-1 1.7M12 17v.1"/></svg></span>'
+  renderRibbon('cad')
+
+  /* ---------- Barras de ferramentas ---------- */
+  function dot(c, glyph) { return '<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="' + c + '"/><text x="10" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Arial">' + glyph + '</text></svg>' }
+  function sq(c) { return '<svg width="20" height="20" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="1.5" fill="#fff" stroke="' + c + '" stroke-width="1.6"/><path d="M5.5 8h9M5.5 11.5h6" stroke="' + c + '" stroke-width="1.4"/></svg>' }
+  var arrow = function (d) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6b7a" stroke-width="2"><path d="' + d + '"/></svg>' }
+  $('tb1').innerHTML =
+    '<span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" stroke="#1a6fb5" stroke-width="3.2"><path d="M12 4v16M4 12h16"/></svg></span>' +
+    '<span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6b7a" stroke-width="1.8"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></span>' +
+    '<span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" stroke="#d32f2f" stroke-width="3.6"><path d="M5 5l14 14M19 5L5 19"/></svg></span><span class="sep"></span>' +
+    '<span class="ic">' + arrow('M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5') + '</span><span class="sep"></span>' +
+    '<span class="ic">' + arrow('M5 4h14M12 20V8M7 13l5-5 5 5') + '</span><span class="ic">' + arrow('M12 20V5M6 11l6-6 6 6') + '</span><span class="ic">' + arrow('M12 4v15M6 13l6 6 6-6') + '</span><span class="ic">' + arrow('M5 20h14M12 4v12M7 11l5 5 5-5') + '</span><span class="sep"></span>' +
+    '<span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6b7a" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></span><span class="pages">1/1</span><span class="sep"></span>' +
+    '<span class="ic"><svg width="20" height="18" viewBox="0 0 24 20" fill="none" stroke="#444" stroke-width="1.8"><rect x="3" y="2" width="18" height="16"/><path d="M9 2v16M15 2v16"/></svg></span><span class="sep"></span>' +
+    '<span class="ic" style="width:40px">' + arrow('M14 4h6v6M20 4l-9 9M18 14v6H4V6h6') + '<svg width="8" height="6" viewBox="0 0 8 6"><path d="M0 0l4 5 4-5z" fill="#444"/></svg></span><span class="ic">' + sq('#5b6b7a') + '</span><span class="sep"></span><span class="ic">' + sq('#1a6fb5') + '</span><span class="sep"></span>' +
+    '<button type="button" class="lbl" id="anexBtn" aria-haspopup="menu" aria-expanded="false"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="#444" stroke-width="1.6"><path d="M9 6v8a3 3 0 0 1-6 0V5a2 2 0 0 1 4 0v8"/></svg> Anexos <svg width="9" height="6" viewBox="0 0 8 6"><path d="M0 0l4 5 4-5z" fill="#444"/></svg></button>' +
+    '<button type="button" class="lbl" id="procBtn" aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1a5d8a"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 4l-2.2.9.5 2.3-2 1.2-1.6-1.7-2.2.8-.3 2.3h-2.4l-.3-2.3-2.2-.8-1.6 1.7-2-1.2.5-2.3L3 12l.4-2.4 2.3-.2.8-2.2-1.7-1.6 1.2-2 2.3.5L9.2 2h2.4l.6 2.2 2.2.8 1.6-1.7 2 1.2-.5 2.3 2.2.9z"/></svg> Processos <svg width="9" height="6" viewBox="0 0 8 6"><path d="M0 0l4 5 4-5z" fill="#444"/></svg></button>' +
+    '<span class="sep"></span><span class="lbl"><svg width="16" height="18" viewBox="0 0 16 18" fill="#1a5d8a"><path d="M0 1h16l-6 8v8l-4-2V9z"/></svg> [Filtro: # 11791368] <svg width="9" height="6" viewBox="0 0 8 6"><path d="M0 0l4 5 4-5z" fill="#444"/></svg></span>' +
+    '<span class="ic"><svg width="20" height="18" viewBox="0 0 24 20" fill="none" stroke="#1a6fb5" stroke-width="1.6"><path d="M2 4c3-2 7-2 10 1 3-3 7-3 10-1v14c-3-2-7-2-10 1-3-3-7-3-10-1z"/><path d="M12 5v14"/></svg></span>'
+  var tb2 = [dot('#2ea043', '✓'), dot('#d6453d', '✕'), sq('#4d6b85'), sq('#4d6b85'), sq('#4d6b85'), sq('#4d6b85'), sq('#4d6b85'), sq('#4d6b85'), sq('#4d6b85'), sq('#4d6b85'), '|',
+    '<svg width="20" height="20" viewBox="0 0 20 20"><path d="M11 2L5 11h5l-1 7 6-9h-5z" fill="#d6453d"/></svg>', '<svg width="20" height="20" viewBox="0 0 20 20"><path d="M11 2L5 11h5l-1 7 6-9h-5z" fill="#1e9e57"/></svg>',
+    sq('#d6453d'), sq('#e6a700'), sq('#1a6fb5'), dot('#2ea043', '✓'), dot('#e6a700', '•'), dot('#1a7fc1', '✓'), dot('#333', '✕'), dot('#2b8a6e', '⇄'), dot('#1a7fc1', '$'), dot('#333', '$'), sq('#4d6b85'), sq('#4d6b85'), '<span style="color:#888">&#8615;</span>']
+  $('tb2').innerHTML = tb2.map(function (x) { return x === '|' ? '<span class="sep"></span>' : '<span class="ic"' + (x.indexOf('d6453d"/></svg>') > 0 || x.indexOf('1e9e57') > 0 ? ' style="background:#dbe7f3"' : '') + '>' + x + '</span>' }).join('')
+  $('tb3').innerHTML = '<span class="lbl">Layout:</span><span class="lbl">Layout &#9662;</span>' +
+    ['#1a6fb5', '#aaa', '#1a6fb5', '#1a6fb5', '#1a6fb5', '#1a6fb5', '#1a6fb5', '#1a6fb5'].map(function (c) { return '<span class="ic">' + sq(c) + '</span>' }).join('') +
+    '<span class="ic" style="width:36px">' + arrow('M3 17l6-6 4 4 8-8') + '</span>' +
+    '<span class="toggle">' + sq('#1a5d8a') + '</span><span class="toggle">' + sq('#1a5d8a') + '</span><span class="toggle">' + sq('#1a5d8a') + '</span><span class="toggle">' + sq('#1a5d8a') + '</span>' +
+    '<span class="ic" style="width:36px;color:#1a5d8a;font:italic 700 11px Arial">abc</span><span class="lbl" style="color:#222;font-size:13.5px"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" fill="#e8eef6" stroke="#6a7fb0"/><path d="M4 12V8M8 12V5M12 12V9" stroke="#3b4f9a" stroke-width="2"/></svg> Singulvs (Beta)</span>'
+
+
+  $('atb1').innerHTML = '<span class="ic">' + arrow('M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5') + '</span><span class="sep"></span>' +
+    '<span class="ic">' + arrow('M5 4h14M12 20V8M7 13l5-5 5 5') + '</span><span class="ic">' + arrow('M12 20V5M6 11l6-6 6 6') + '</span><span class="ic">' + arrow('M12 4v15M6 13l6 6 6-6') + '</span><span class="ic">' + arrow('M5 20h14M12 4v12M7 11l5 5 5-5') + '</span><span class="sep"></span>' +
+    '<span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6b7a" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></span><span class="pages">1/1</span><span class="sep"></span>' +
+    '<span class="ic">' + sq('#444') + '</span><span class="sep"></span><span class="ic" style="width:40px">' + arrow('M14 4h6v6M20 4l-9 9M18 14v6H4V6h6') + '</span><span class="ic">' + sq('#5b6b7a') + '</span><span class="sep"></span>' +
+    '<span class="lbl" style="color:#1a5d8a">&#9881; &#9662;</span><span class="sep"></span><span class="lbl" style="color:#1a5d8a"><svg width="16" height="18" viewBox="0 0 16 18" fill="#1a5d8a"><path d="M0 1h16l-6 8v8l-4-2V9z"/></svg> &#9662;</span>'
+  $('atb2').innerHTML = '<span class="lbl">Layout:</span><span class="lbl">Padrão &#9662;</span>' +
+    ['#1a6fb5', '#aaa', '#1a6fb5', '#1a6fb5', '#1a6fb5', '#1a6fb5', '#1a6fb5', '#1a6fb5'].map(function (c) { return '<span class="ic">' + sq(c) + '</span>' }).join('') +
+    '<span class="toggle">' + sq('#1a5d8a') + '</span><span class="toggle">' + sq('#1a5d8a') + '</span><span class="toggle">' + sq('#1a5d8a') + '</span><span class="toggle">' + sq('#1a5d8a') + '</span>'
+
+  /* ---------- Dados ---------- */
+  var today = new Date()
+  var ROWS_SEED = [
+    { ref: 62475, name: 'ANTONIO CARVALHO LIMA', value: 1250, emis: '07/12/2026', venc: '07/12/2026', overdue: true, link: '512aafb6-cbe5-43bc-af86-eda6d4944add' },
+    { ref: 62481, name: 'MARIANA DIAS FERREIRA', value: 3480, emis: '08/12/2026', venc: '28/12/2026', overdue: false, link: 'bcb5c5bf-1135-4b0f-98a2-6fb25f70301d' },
+    { ref: 62490, name: 'CONSTRUTORA HORIZONTE LTDA', value: 860.5, emis: '01/12/2026', venc: '05/12/2026', overdue: true, link: '7d0c41e2-58a9-4f6e-b3c1-2a94e0d6f715' }
+  ]
+  var rows, current, step = 0, timer = null, jobsRows = []
+  function resetData() {
+    rows = ROWS_SEED.map(function (r) { return Object.assign({ checked: false, hasLink: false, paid: false, maxInst: 1, payDate: '' }, r) })
+    current = 0
+  }
+  resetData()
+
+  /* ---------- Grade de lançamentos ---------- */
+  var COLS = [
+    ['', 26], ['[x]', 44, 'c'], ['Imagem - Natureza', 134, 'c'], ['Imagem - Status', 122, 'c'], ['Ref. Lançamento &#9650;', 146, 'r'], ['Nome Fantasia', 270],
+    ['Valor Original', 116, 'r', 'value'], ['Data de Emissão', 124], ['Data de Vencimento', 144], ['Data de Baixa', 108], ['Valor Baixado', 108, 'r', 'paidv'], ['Valor líquido', 104, 'r', 'liq'], ['Histórico', 180]
+  ]
+  $('cols').innerHTML = COLS.map(function (c) { return '<col style="width:' + c[1] + 'px">' }).join('')
+  $('grid').style.width = COLS.reduce(function (a, c) { return a + c[1] }, 0) + 'px'
+  $('ghead').innerHTML = COLS.map(function (c) { return '<th' + (c[2] === 'c' ? ' style="text-align:center"' : c[2] === 'r' ? ' class="r"' : '') + '>' + c[0] + '</th>' }).join('')
+  var CHECK = '<svg width="11" height="11" viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5 4.5-5" fill="none" stroke="#333" stroke-width="1.4"/></svg>'
+  var NAT = '<svg width="16" height="16" viewBox="0 0 20 20"><path d="M12 2L6 11h5l-1 7 6-9h-5z" fill="#1e9e57"/></svg>'
+  var ST_OVERDUE = '<svg width="18" height="18" viewBox="0 0 20 20"><rect x="2" y="3.5" width="14" height="13" rx="1.5" fill="#fff" stroke="#9a9a9a"/><path d="M2 7h14" stroke="#9a9a9a"/><path d="M5 2v3M13 2v3" stroke="#9a9a9a"/><circle cx="14.5" cy="14" r="4" fill="#d6453d"/><path d="M14.5 12v2.4M14.5 15.8v.1" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>'
+  var ST_OPEN = '<svg width="18" height="18" viewBox="0 0 20 20"><rect x="2" y="3.5" width="14" height="13" rx="1.5" fill="#fff" stroke="#9a9a9a"/><path d="M2 7h14" stroke="#9a9a9a"/><path d="M5 2v3M13 2v3" stroke="#9a9a9a"/><circle cx="14.5" cy="14" r="4" fill="#e6a700"/><path d="M14.5 12v2.2l1.4 1" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>'
+  var ST_PAID = '<svg width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#1ba58a"/><path d="M6 10.4l2.7 2.7L14.2 7.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  function statusOf(r) { return r.paid ? ['Lançamento baixado', ST_PAID] : r.overdue ? ['Lançamento vencido', ST_OVERDUE] : ['Lançamento em aberto', ST_OPEN] }
+
+  function renderGrid() {
+    $('gbody').innerHTML = rows.map(function (r, i) {
+      var st = statusOf(r)
+      return '<tr class="row' + (i === current ? ' is-current' : '') + '" data-i="' + i + '">' +
+        '<td class="lead">' + (i === current ? '&#9654;' : '') + '</td>' +
+        '<td class="c"><span class="chk' + (r.checked ? ' is-on' : '') + '" data-act="check" data-i="' + i + '" role="checkbox" aria-checked="' + r.checked + '" aria-label="Selecionar lançamento ' + r.ref + '">' + (r.checked ? CHECK : '') + '</span></td>' +
+        '<td class="c">' + NAT + '</td>' +
+        '<td class="c"><span class="stat" data-tip="' + st[0] + '">' + st[1] + '</span></td>' +
+        '<td class="num focus">' + r.ref + '</td>' +
+        '<td>' + r.name + '</td>' +
+        '<td class="num">' + num(r.value) + '</td>' +
+        '<td>' + r.emis + '</td><td>' + r.venc + '</td>' +
+        '<td>' + (r.paid ? r.payDate : '') + '</td>' +
+        '<td class="num">' + num(r.paid ? r.value : 0) + '</td>' +
+        '<td class="num">' + num(r.paid ? r.value : 0) + '</td>' +
+        '<td></td></tr>'
+    }).join('')
+    var sel = rows.filter(function (r) { return r.checked })
+    var tot = sel.reduce(function (a, r) { return a + r.value }, 0)
+    var liq = sel.reduce(function (a, r) { return a + (r.paid ? r.value : 0) }, 0)
+    $('selCount').textContent = sel.length
+    $('totals').innerHTML = '<span>Total Original: ' + num(tot) + '</span><span>Total Algébrico: ' + num(liq) + '</span><span>Total Líquido: ' + num(liq) + '</span>'
+    renderSums()
+    renderAnex()
+    setHint()
+  }
+  function renderSums() {
+    var x = 0, out = []
+    var sc = $('gridwrap').scrollLeft
+    var all = rows.reduce(function (a, r) { return a + r.value }, 0)
+    var liqAll = rows.reduce(function (a, r) { return a + (r.paid ? r.value : 0) }, 0)
+    COLS.forEach(function (c) {
+      if (c[3] === 'value') out.push('<span style="left:' + (x - sc - 86) + 'px;width:' + c[1] + 'px">Soma=' + num(all) + '</span>')
+      if (c[3] === 'liq') out.push('<span style="left:' + (x - sc - 86) + 'px;width:' + c[1] + 'px">Soma=' + num(liqAll) + '</span>')
+      x += c[1]
+    })
+    $('sums').innerHTML = out.join('')
+  }
+  $('gridwrap').addEventListener('scroll', renderSums)
+
+  /* ---------- Painel Anexos ---------- */
+  function linkUrl(r) { return 'https://totvspay.totvs.io/checkout/' + r.link }
+  function renderAnex() {
+    var r = rows[current]
+    $('abody').innerHTML = r && r.hasLink ? '<tr class="row is-current has-link-focus"><td class="lead">&#9654;</td><td class="c"><span class="chk"></span></td><td class="linkcell" id="linkCell" data-act="open-checkout" title="Abrir o link de pagamento">' + linkUrl(r) + '</td></tr>' : ''
+    $('aCount').textContent = r && r.hasLink ? '1' : '0'
+  }
+
+  /* ---------- Tooltip ---------- */
+  var tipTimer = null
+  document.addEventListener('mouseover', function (e) {
+    var el = e.target.closest('[data-tip]')
+    clearTimeout(tipTimer)
+    if (!el) { $('tip').hidden = true; return }
+    tipTimer = setTimeout(function () {
+      var r = el.getBoundingClientRect()
+      $('tip').textContent = el.getAttribute('data-tip')
+      $('tip').style.left = (r.left - 10) + 'px'
+      $('tip').style.top = (r.bottom + 14) + 'px'
+      $('tip').hidden = false
+    }, 350)
+  })
+
+  /* ---------- Menus ---------- */
+  var PROC = [
+    ['Cancelar Lançamento', 'Ctrl+X'], ['Borderô de Pagamentos', '>'], ['Boleto', '>'], ['Baixa', '>'], ['Desconto de duplicatas', '>'], ['Repasse', '>'], ['Manutenção de Lançamentos', '>'], '-',
+    ['Relatórios', '>'], ['Cancelamento de Remessa'], '-', ['Emissão/Recebimento de cheques', 'Ctrl+H'], '-', ['Vincular Lançamentos'], ['Converte vínculos de adiantamento do modelo antigo'], '-',
+    ['Gerar Acordo', 'Ctrl+A'], ['Gerar Acordo em Lote'], '-', ['Inclusão de Fatura', 'Ctrl+F'], '-', ['Incluir Liquidação Duvidosa'], ['Cancelar Liquidação Duvidosa'], '-',
+    ['Cancelar Transação de Cartão de Crédito/Débito'], '-', ['Gerar Link de Pagamento', '', 'gen-link', '', 'genItem'], '-', ['Fórmula Visual', '>', '', 'org'], '-', ['Geração de Planilhas em Lote', '', '', 'doc'], '-', ['Cópia da configuração da visão', '', '', 'table']
+  ]
+  var ANEX = [
+    ['Fluxo de trabalho', '>', '', 'org'], ['GED', '>', '', 'doc'], ['Gráficos', '>', '', 'chart'], ['Consultas SQL', '>', '', 'eye'], ['Relatórios', '>', '', 'doc'], ['Mapa', '>', '', 'globe'], '-',
+    ['Rastreabilidade Lançamento Financeiro'], ['Extrato de Caixa', '>'], ['Dados Fiscais'], '-', ['Acordo'], '-', ['Baixas do Lançamento'], '-', ['Vínculos'], '-',
+    ['Cheques Devolvidos'], ['Histórico de Devolução de Cheques Recebidos'], ['Histórico de Cobrança Terceirizada'], '-', ['Boleto'], '-', ['Ajuste a Valor Presente'], ['Liquidação Duvidosa'], '-',
+    ['Retenções Acumuladas'], '-', ['Movimento'], '-', ['Dados Originais do Lançamento'], '-', ['Fatura'], '-', ['Histórico de Alterações'], ['Composição Valor Líquido Hoje'], '-',
+    ['Link de Pagamento', '', 'open-anex', '', 'anexLinkItem'], '-', ['Singulvs (Beta)', '', '', 'bars'], ['Rateio por centro de custo do repasse financeiro'], ['Cliente/Fornecedor'], '-', ['Configurar Anexos'], '-', ['Fechar Anexo', '', 'close-anex'], ['Fechar Todos os Anexos', '', 'close-anex']
+  ]
+  function menuHtml(list) {
+    return list.map(function (m) {
+      if (m === '-') return '<div class="ms"></div>'
+      var tail = m[1] === '>' ? '<span class="ar">&#9654;</span>' : m[1] ? '<span class="sc">' + m[1] + '</span>' : ''
+      return '<div class="mi' + (m[2] ? ' go' : '') + '" role="menuitem"' + (m[2] ? ' data-act="' + m[2] + '"' : '') + (m[4] ? ' id="' + m[4] + '"' : '') + '>' + (m[3] ? '<span class="lead">' + ico(m[3], 16) + '</span>' : '') + m[0] + tail + '</div>'
+    }).join('')
+  }
+  $('procMenu').innerHTML = menuHtml(PROC)
+  $('anexMenu').innerHTML = menuHtml(ANEX)
+
+  function openMenu(id, btnId, x, y) {
+    closeMenus()
+    var menu = $(id)
+    menu.hidden = false
+    var h = menu.offsetHeight, w = menu.offsetWidth
+    menu.style.left = Math.max(4, Math.min(x, window.innerWidth - w - 4)) + 'px'
+    menu.style.top = Math.max(32, Math.min(y, window.innerHeight - h - 4)) + 'px'
+    if (btnId) $(btnId).setAttribute('aria-expanded', 'true')
+    setHint()
+  }
+  function closeMenus() {
+    ['procMenu', 'anexMenu'].forEach(function (id) { $(id).hidden = true })
+    ;['procBtn', 'anexBtn'].forEach(function (id) { var b = $(id); if (b) b.setAttribute('aria-expanded', 'false') })
+    setHint()
+  }
+  function menuOpen() { return !$('procMenu').hidden || !$('anexMenu').hidden }
+
+  /* ---------- Caixa de mensagem ---------- */
+  function alertBox(text) { $('msgText').textContent = text; $('msgbox').hidden = false; $('modalBack').hidden = false; setHint() }
+
+  /* ---------- Assistente ---------- */
+  var HEADS = {
+    1: ['Gerar Link de Pagamento', 'Informe os dados para a geração do link de pagamento'],
+    2: ['Agendamento do processo', 'Informe o padrão de execução e/ou repetição do processo'],
+    3: ['Executando processo', 'O processo está sendo executado']
+  }
+  $('maxInst').innerHTML = Array.from({ length: 21 }, function (_, i) { return '<option>' + (i + 1) + '</option>' }).join('')
+  $('days').innerHTML = ['2ª feira', '3ª feira', '4ª feira', '5ª feira', '6ª feira', 'sábado', 'domingo'].map(function (d, i) {
+    return '<label class="radio" style="min-height:22px"><input type="checkbox"' + (i === 1 ? ' checked' : '') + '> ' + d + '</label>'
+  }).join('')
+
+  function show(n) {
+    step = n
+    $('dlg').hidden = n === 0
+    $('modalBack').hidden = n === 0 && $('jobs').hidden && $('msgbox').hidden
+    $('calPop').hidden = true; $('calBtn').classList.remove('is-open')
+    if (!n) { setHint(); return }
+    $('dlgTitle').textContent = HEADS[n][0]
+    $('dlgSub').textContent = HEADS[n][1]
+    document.querySelectorAll('#dlg .body').forEach(function (b) { b.hidden = +b.getAttribute('data-step') !== n })
+    $('optBtn').hidden = n > 2
+    $('backBtn').hidden = n !== 2
+    $('nextBtn').hidden = n > 2
+    $('nextBtn').innerHTML = n === 1 ? 'Avançar &gt;' : 'Executar'
+    if (n === 1) setTimeout(function () { $('expDate').focus() }, 30)
+    if (n === 2) { $('runDate').innerHTML = WEEK[today.getDay()] + ' &nbsp;' + fmtDate(today) + ' &#9662;' }
+    if (n === 3) run()
+    setHint()
+  }
+  function run() {
+    var pct = 0
+    $('progBar').style.width = '0%'
+    clearInterval(timer)
+    timer = setInterval(function () {
+      pct = Math.min(100, pct + 5)
+      $('progBar').style.width = pct + '%'
+      $('progTxt').textContent = 'O processo está sendo executado. ' + pct + '% concluído.'
+      if (pct >= 100) { clearInterval(timer); setTimeout(finish, 400) }
+    }, 90)
+  }
+  var jobNo = 119894
+  function finish() {
+    var maxInst = +$('maxInst').value
+    jobsRows.forEach(function (r) { r.hasLink = true; r.maxInst = maxInst })
+    var end = new Date(), ini = new Date(end - 8000), req = new Date(end - 14000)
+    $('jobsTitle').textContent = 'Jobs: ' + jobNo + ' - Gerar Link de Pagamento'
+    $('jobsPos').textContent = '2/19'
+    $('tsReq').textContent = fmtDate(req) + ' ' + fmtTime(req).slice(0, 5)
+    $('tsIni').textContent = fmtDate(ini) + ' ' + fmtTime(ini).slice(0, 5)
+    $('tsEnd').textContent = fmtDate(end) + ' ' + fmtTime(end).slice(0, 5)
+    document.querySelector('[data-mpane="msg"]').textContent = jobsRows.length > 1 ? jobsRows.length + ' links de pagamento gerados com sucesso.' : 'Link de pagamento gerado com sucesso.'
+    document.querySelector('[data-mpane="log"]').innerHTML = [
+      '[' + fmtTime(req) + '] Processo "Gerar Link de Pagamento" iniciado.',
+      '[' + fmtTime(ini) + '] ' + jobsRows.length + ' lançamento(s) selecionado(s).'
+    ].concat(jobsRows.map(function (r) { return '[' + fmtTime(end) + '] Lançamento ' + r.ref + ' (' + r.name + ', ' + num(r.value) + '): link gerado.' }))
+      .concat(['[' + fmtTime(end) + '] Máximo de parcelas: ' + maxInst + '.', '[' + fmtTime(end) + '] Processo concluído sem erros.']).join('<br>')
+    var exp = $('expDate').value.trim(), tm = $('expTime').value.trim()
+    document.querySelector('[data-jpane="ident"]').innerHTML = '<span>Job</span><span>' + jobNo + '</span><span>Processo</span><span>Gerar Link de Pagamento</span><span>Usuário</span><span>mestre</span><span>Coligada</span><span>1 - TOTVS SA</span>'
+    document.querySelector('[data-jpane="proc"]').innerHTML = '<span>Lançamentos</span><span>' + jobsRows.map(function (r) { return r.ref }).join(', ') + '</span><span>Data de expiração</span><span>' + (exp || '—') + '</span><span>Horário de expiração</span><span>' + (tm || '—') + '</span><span>Máximo de parcelas</span><span>' + maxInst + '</span><span>Descrição curta</span><span>' + (esc($('desc').value.trim()) || '—') + '</span>'
+    document.querySelector('[data-jpane="rec"]').innerHTML = '<span>Execução</span><span>Agora</span><span>Repetição</span><span>Não repetir</span>'
+    jtab('res'); mtab('msg')
+    show(0)
+    $('jobs').hidden = false; $('modalBack').hidden = false
+    jobNo++
+    renderGrid()
+  }
+  function jtab(n) {
+    document.querySelectorAll('[data-jtab]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-jtab') === n) })
+    document.querySelectorAll('[data-jpane]').forEach(function (p) { p.hidden = p.getAttribute('data-jpane') !== n })
+  }
+  function mtab(n) {
+    document.querySelectorAll('[data-mtab]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-mtab') === n) })
+    document.querySelectorAll('[data-mpane]').forEach(function (p) { p.hidden = p.getAttribute('data-mpane') !== n })
+  }
+  function maskDate(el) {
+    var v = el.value.replace(/\D/g, '').slice(0, 8)
+    el.value = v.length > 4 ? v.slice(0, 2) + '/' + v.slice(2, 4) + '/' + v.slice(4) : v.length > 2 ? v.slice(0, 2) + '/' + v.slice(2) : v
+  }
+  function maskTime(el) {
+    var v = el.value.replace(/\D/g, '').slice(0, 4)
+    el.value = v.length > 2 ? v.slice(0, 2) + ':' + v.slice(2) : v
+  }
+  $('expDate').addEventListener('input', function () { maskDate(this) })
+  $('expTime').addEventListener('input', function () { maskTime(this) })
+  document.querySelectorAll('input[name="when"]').forEach(function (r) {
+    r.addEventListener('change', function () { $('repeatFs').disabled = document.querySelector('input[name="when"]:checked').value === 'now' })
+  })
+
+  /* ---------- Calendário ---------- */
+  var calMonth = new Date(today.getFullYear(), today.getMonth(), 1)
+  function renderCal() {
+    var y = calMonth.getFullYear(), m = calMonth.getMonth()
+    var start = new Date(y, m, 1 - new Date(y, m, 1).getDay())
+    var picked = $('expDate').value
+    var html = '<div class="ch"><button type="button" data-act="cal-prev" aria-label="Mês anterior">&#9664;</button><span>' + MONTHS[m] + ' de ' + y + '</span><button type="button" data-act="cal-next" aria-label="Próximo mês">&#9654;</button></div><table><tr>' +
+      WEEK.map(function (d) { return '<th>' + d + '</th>' }).join('') + '</tr>'
+    for (var w = 0; w < 6; w++) {
+      html += '<tr>'
+      for (var d = 0; d < 7; d++) {
+        var day = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + d)
+        var f = fmtDate(day)
+        var cls = (day.getMonth() !== m ? 'o' : '') + ((picked ? f === picked : f === fmtDate(today)) ? ' t' : '')
+        html += '<td class="' + cls + '" data-act="cal-pick" data-d="' + f + '">' + day.getDate() + '</td>'
+      }
+      html += '</tr>'
+    }
+    html += '</table><div class="today" data-act="cal-pick" data-d="' + fmtDate(today) + '"><i></i>Hoje: ' + fmtDate(today) + '</div>'
+    $('calPop').innerHTML = html
+  }
+
+  /* ---------- Dica do próximo clique ---------- */
+  function setHint() {
+    document.querySelectorAll('.hint').forEach(function (el) { el.classList.remove('hint') })
+    if (!$('rm') || $('rm').hidden) return
+    var t = null
+    var anyChecked = rows.some(function (r) { return r.checked && !r.paid })
+    var cur = rows[current]
+    if (!$('msgbox').hidden) t = document.querySelector('[data-act="msg-ok"]')
+    else if (!$('jobs').hidden) t = $('jobsOk')
+    else if (step === 1 || step === 2) t = $('nextBtn')
+    else if (step === 3) t = null
+    else if (!$('procMenu').hidden) t = $('genItem')
+    else if (!$('anexMenu').hidden) t = $('anexLinkItem')
+    else if (!$('anex').hidden && cur && cur.hasLink && !cur.paid) t = $('linkCell')
+    else if (cur && cur.hasLink && !cur.paid) t = $('anexBtn')
+    else if (rows.some(function (r) { return r.hasLink && !r.paid })) t = null
+    else if (anyChecked) t = $('procBtn')
+    else { var firstOpen = rows.findIndex(function (r) { return !r.paid }); if (firstOpen >= 0) t = document.querySelector('.chk[data-i="' + firstOpen + '"]') }
+    if (t) t.classList.add('hint')
+  }
+
+  /* ---------- Checkout ---------- */
+  var payRow = null
+  var payer = {}
+  var card = {}
+  var UFS = ['Acre', 'Alagoas', 'Amapá', 'Amazonas', 'Bahia', 'Ceará', 'Distrito Federal', 'Espírito Santo', 'Goiás', 'Maranhão', 'Mato Grosso', 'Mato Grosso do Sul', 'Minas Gerais', 'Pará', 'Paraíba', 'Paraná', 'Pernambuco', 'Piauí', 'Rio de Janeiro', 'Rio Grande do Norte', 'Rio Grande do Sul', 'Rondônia', 'Roraima', 'Santa Catarina', 'São Paulo', 'Sergipe', 'Tocantins']
+  var UF_SIGLA = { 'Acre': 'AC', 'Alagoas': 'AL', 'Amapá': 'AP', 'Amazonas': 'AM', 'Bahia': 'BA', 'Ceará': 'CE', 'Distrito Federal': 'DF', 'Espírito Santo': 'ES', 'Goiás': 'GO', 'Maranhão': 'MA', 'Mato Grosso': 'MT', 'Mato Grosso do Sul': 'MS', 'Minas Gerais': 'MG', 'Pará': 'PA', 'Paraíba': 'PB', 'Paraná': 'PR', 'Pernambuco': 'PE', 'Piauí': 'PI', 'Rio de Janeiro': 'RJ', 'Rio Grande do Norte': 'RN', 'Rio Grande do Sul': 'RS', 'Rondônia': 'RO', 'Roraima': 'RR', 'Santa Catarina': 'SC', 'São Paulo': 'SP', 'Sergipe': 'SE', 'Tocantins': 'TO' }
+  var CEPS = {
+    '30575130': ['Rua Clementino Viana Dotti', 'Buritis', 'Belo Horizonte', 'Minas Gerais'],
+    '01001000': ['Praça da Sé', 'Sé', 'São Paulo', 'São Paulo'],
+    '04538133': ['Avenida Brigadeiro Faria Lima', 'Itaim Bibi', 'São Paulo', 'São Paulo'],
+    '20040020': ['Avenida Rio Branco', 'Centro', 'Rio de Janeiro', 'Rio de Janeiro']
+  }
+  function demoPayer(r) {
+    var first = r.name.split(' ')[0].toLowerCase()
+    return { name: r.name, email: first + '@email.com', phone: '(31) 98765-4321', doc: '123.456.789-09', cep: '30575-130', street: 'Rua Clementino Viana Dotti', number: '2664', comp: '', district: 'Buritis', city: 'Belo Horizonte', uf: 'Minas Gerais' }
+  }
+
+  function orderCard() {
+    return '<aside class="order-col"><div class="card order"><h2>Pedido</h2><div class="line"><span>Item ' + payRow.ref + '</span><span>' + money(payRow.value) + '</span></div><div class="qty">Quantidade: 1</div><div class="total"><span>Total</span><span>' + money(payRow.value) + '</span></div></div></aside>'
+  }
+  function f(id, label, ph, val, extra) {
+    return '<div class="co-field"><label for="' + id + '">' + label + '</label><input class="co-input" id="' + id + '" placeholder="' + ph + '" value="' + esc(val || '') + '"' + (extra || '') + '></div>'
+  }
+  function sel(id, label, opts, val, placeholder) {
+    return '<div class="co-field"><label for="' + id + '">' + label + '</label><select class="co-input" id="' + id + '"' + (placeholder ? ' required' : '') + '>' + (placeholder ? '<option value="" disabled' + (val ? '' : ' selected') + '>' + placeholder + '</option>' : '') + opts.map(function (o) { return '<option' + (o === val ? ' selected' : '') + '>' + o + '</option>' }).join('') + '</select></div>'
+  }
+  var FLAG = '<svg class="flag" viewBox="0 0 20 20"><rect width="20" height="20" fill="#229e45"/><path d="M10 3l8 7-8 7-8-7z" fill="#f8e509"/><circle cx="10" cy="10" r="3.6" fill="#2b49a3"/></svg>'
+  var MC = '<svg width="30" height="20" viewBox="0 0 30 20"><circle cx="11" cy="10" r="7" fill="#eb001b"/><circle cx="19" cy="10" r="7" fill="#f79e1b"/><path d="M15 4.3a7 7 0 0 1 0 11.4 7 7 0 0 1 0-11.4z" fill="#ff5f00"/></svg>'
+  var VISA = '<svg width="36" height="14" viewBox="0 0 36 14"><text x="0" y="12" font-family="Arial" font-weight="900" font-style="italic" font-size="14" fill="#1a1f71">VISA</text></svg>'
+  function brandOf(n) { return /^4/.test(n) ? 'Visa' : /^(5[1-5]|2[2-7])/.test(n) ? 'Mastercard' : /^3[47]/.test(n) ? 'Amex' : /^(636|4389|5067|509)/.test(n) ? 'Elo' : '' }
+  function brandSvg(b) { return b === 'Mastercard' ? MC : b === 'Visa' ? VISA : b ? '<span style="font:700 11px Inter;color:#1b2733">' + b.toUpperCase() + '</span>' : '' }
+
+  function renderIdentification() {
+    $('coMain').innerHTML =
+      '<div><div class="card"><h2>Identificação</h2>' +
+      '<div class="co-section">Dados pessoais</div>' +
+      f('pName', 'Nome completo', 'Digite seu nome completo', payer.name, ' autocomplete="name"') +
+      '<div class="co-grid2">' + f('pEmail', 'E-mail', 'Digite seu e-mail', payer.email, ' type="email"') +
+      '<div class="co-field"><label for="pPhone">Telefone</label><div class="co-phone">' + FLAG + '<input class="co-input" id="pPhone" placeholder="(00) 00000-0000" value="' + esc(payer.phone || '') + '" inputmode="tel"></div></div></div>' +
+      '<div class="co-section">Documento</div>' +
+      '<div class="co-grid2">' + sel('pCountry', 'País do documento', ['Brasil'], 'Brasil') + sel('pDocType', 'Tipo de documento', ['CPF', 'CNPJ'], 'CPF') + '</div>' +
+      f('pDoc', 'Número do documento', '000.000.000-00', payer.doc, ' inputmode="numeric"') +
+      '<div class="co-section">Endereço</div>' +
+      '<div class="co-grid2">' + sel('pCountry2', 'País do endereço', ['Brasil'], 'Brasil') + f('pCep', 'Código postal (CEP)', '00000-000', payer.cep, ' inputmode="numeric"') + '</div>' +
+      f('pStreet', 'Rua', 'Nome da rua', payer.street) +
+      '<div class="co-grid2">' + f('pNumber', 'Número', 'Ex: 123', payer.number) + f('pComp', 'Complemento (opcional)', 'Apto, casa, fundos, etc.', payer.comp) + '</div>' +
+      f('pDistrict', 'Bairro', 'Nome do bairro', payer.district) +
+      '<div class="co-grid2">' + f('pCity', 'Cidade', 'Nome da cidade', payer.city) + sel('pUf', 'Estado', UFS, payer.uf, 'Selecione') + '</div>' +
+      '<button type="button" class="co-btn" data-act="co-continue" style="margin-top:10px">Continuar</button>' +
+      '</div></div>' + orderCard()
+    $('pPhone').addEventListener('input', function () {
+      var v = this.value.replace(/\D/g, '').slice(0, 11)
+      this.value = v.length > 10 ? '(' + v.slice(0, 2) + ') ' + v.slice(2, 7) + '-' + v.slice(7) : v.length > 6 ? '(' + v.slice(0, 2) + ') ' + v.slice(2, 6) + '-' + v.slice(6) : v.length > 2 ? '(' + v.slice(0, 2) + ') ' + v.slice(2) : v
+    })
+    $('pDoc').addEventListener('input', function () {
+      var v = this.value.replace(/\D/g, '').slice(0, 11)
+      this.value = v.replace(/^(\d{3})(\d)/, '$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1-$2')
+    })
+    $('pCep').addEventListener('input', function () {
+      var v = this.value.replace(/\D/g, '').slice(0, 8)
+      this.value = v.length > 5 ? v.slice(0, 5) + '-' + v.slice(5) : v
+      if (v.length === 8 && CEPS[v]) {
+        var a = CEPS[v]
+        ;[['pStreet', a[0]], ['pDistrict', a[1]], ['pCity', a[2]]].forEach(function (p) { $(p[0]).value = p[1]; $(p[0]).classList.add('is-auto') })
+        $('pUf').value = a[3]
+        $('pNumber').focus()
+      }
+    })
+  }
+  function readIdentification() {
+    var map = { name: 'pName', email: 'pEmail', phone: 'pPhone', doc: 'pDoc', cep: 'pCep', street: 'pStreet', number: 'pNumber', comp: 'pComp', district: 'pDistrict', city: 'pCity', uf: 'pUf' }
+    var demo = demoPayer(payRow)
+    Object.keys(map).forEach(function (k) { payer[k] = ($(map[k]).value || '').trim(); if (!payer[k] && k !== 'comp') payer[k] = demo[k] })
+  }
+  function idCols(success) {
+    var uf = UF_SIGLA[payer.uf] || payer.uf
+    return '<div>' + esc(payer.name) + '<br>' + esc(payer.email) + '<br>' + esc(payer.phone) + '<br>' + esc(payer.doc) + '</div>' +
+      (success
+        ? '<div>' + esc(payer.street) + '<br>' + esc(payer.number) + (payer.comp ? ' - ' + esc(payer.comp) : '') + '<br>' + esc(payer.city) + ' - ' + esc(uf) + '<br>' + esc(payer.cep) + '</div>'
+        : '<div>' + esc(payer.street) + ', ' + esc(payer.number) + (payer.comp ? ' - ' + esc(payer.comp) : '') + '<br>' + esc(payer.district) + '<br>' + esc(payer.city) + ', ' + esc(uf) + '<br>' + esc(payer.cep) + '</div>')
+  }
+  function instOptions() {
+    var out = []
+    for (var n = 1; n <= payRow.maxInst; n++) out.push('<option value="' + n + '">' + n + 'x de ' + money(payRow.value / n) + '</option>')
+    return out.join('')
+  }
+  function renderCard() {
+    $('coMain').innerHTML =
+      '<div><div class="card idsum"><div class="top"><h2>Identificação</h2><button type="button" class="edit" data-act="co-edit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b2733" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Editar</button></div><div class="cols">' + idCols(false) + '</div></div>' +
+      '<div class="ccard-title">Cartão de crédito</div>' +
+      '<div class="ccard">' +
+      '<div class="co-field"><label for="cNum">Número do cartão</label><div class="co-cardnum"><input class="co-input" id="cNum" placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="cc-number"><span class="brand" id="cBrand"></span></div><span class="co-err" id="cNumErr" hidden>Campo obrigatório</span></div>' +
+      '<div class="co-grid2">' + f('cExp', 'Data de expiração', 'MM/AA', '', ' inputmode="numeric" autocomplete="cc-exp"') + f('cCvv', 'CVV', '3 dígitos', '', ' inputmode="numeric" maxlength="4" autocomplete="cc-csc"') + '</div>' +
+      '<div class="co-grid2">' + f('cName', 'Nome do titular do cartão', 'Nome no cartão', '', ' autocomplete="cc-name"') +
+      '<div class="co-field"><label for="cInst">Parcelamento</label><select class="co-input" id="cInst">' + instOptions() + '</select></div></div>' +
+      '</div>' +
+      '<div class="pay-wrap"><button type="button" class="co-btn is-off" id="payBtn" data-act="co-pay">Pagar ' + money(payRow.value) + '</button></div>' +
+      '</div>' + orderCard()
+    $('cNum').addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ')
+      this.classList.remove('is-err'); $('cNumErr').hidden = true
+      $('cBrand').innerHTML = brandSvg(brandOf(this.value.replace(/\D/g, '')))
+      checkPay()
+    })
+    $('cNum').addEventListener('blur', function () {
+      var empty = !this.value.trim()
+      this.classList.toggle('is-err', empty); $('cNumErr').hidden = !empty
+    })
+    $('cExp').addEventListener('input', function () {
+      var v = this.value.replace(/\D/g, '').slice(0, 4)
+      this.value = v.length > 2 ? v.slice(0, 2) + '/' + v.slice(2) : v
+      checkPay()
+    })
+    $('cCvv').addEventListener('input', function () { this.value = this.value.replace(/\D/g, '').slice(0, 4); checkPay() })
+    $('cName').addEventListener('input', function () { this.value = this.value.toUpperCase(); checkPay() })
+  }
+  function cardReady() {
+    return $('cNum').value.replace(/\D/g, '').length >= 13 && /^\d{2}\/\d{2}$/.test($('cExp').value) && $('cCvv').value.length >= 3 && $('cName').value.trim().length > 1
+  }
+  function checkPay() { $('payBtn').classList.toggle('is-off', !cardReady()) }
+  function fillTestCard() {
+    $('cNum').value = '5414 1302 7813 2760'
+    $('cExp').value = '11/28'; $('cCvv').value = '240'
+    $('cName').value = payer.name.split(' ').slice(0, 2).join(' ').toUpperCase()
+    $('cBrand').innerHTML = brandSvg('Mastercard')
+    ;['cNum', 'cExp', 'cCvv', 'cName'].forEach(function (id) { $(id).classList.remove('is-err') })
+    $('cNumErr').hidden = true
+    checkPay()
+  }
+  function pay() {
+    var n = $('cNum').value.replace(/\D/g, '')
+    card = { brand: brandOf(n) || 'Cartão', last4: n.slice(-4), inst: +$('cInst').value }
+    var btn = $('payBtn')
+    btn.classList.add('is-busy'); btn.textContent = 'Processando pagamento...'
+    setTimeout(function () {
+      payRow.paid = true; payRow.payDate = fmtDate(new Date()); payRow.card = card
+      renderSuccess(); renderGrid()
+    }, 1300)
+  }
+  function renderSuccess() {
+    var c = payRow.card || card
+    $('coUrl').textContent = linkUrl(payRow).replace('https://', '') + '/success'
+    $('coMain').innerHTML =
+      '<div class="ok-head"><div class="tick"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>Pagamento realizado com sucesso!</h1></div>' +
+      '<div><div class="card ok-card"><h3>Identificação</h3><div class="cols">' + idCols(true) + '</div>' +
+      '<h3>Pagamento</h3><div class="paid"><span class="cc-ico">' + (c.brand === 'Mastercard' ? '<svg width="22" height="14" viewBox="0 0 30 20"><circle cx="11" cy="10" r="7" fill="#eb001b"/><circle cx="19" cy="10" r="7" fill="#f79e1b"/></svg>' : '<span style="background:#fff;border-radius:2px;padding:0 3px;font:800 7px/10px Arial;color:#1a1f71">' + esc(c.brand.toUpperCase()) + '</span>') + '</span><span>' + esc(c.brand) + '<br>&bull;&bull;&bull;&bull; ' + esc(c.last4) + (c.inst > 1 ? ' &middot; ' + c.inst + 'x de ' + money(payRow.value / c.inst) : '') + '</span></div></div></div>' +
+      orderCard() +
+      '<div class="ok-actions"><button type="button" class="ghost" data-act="back-rm">Ver o lançamento no RM</button><button type="button" class="ghost" data-act="restart">Recomeçar experiência</button></div>'
+  }
+
+  /* ---------- Navegação ---------- */
+  function goCheckout(r) {
+    payRow = r
+    payer = {}
+    closeMenus()
+    $('rm').hidden = true
+    $('checkout').hidden = false
+    $('coUrl').textContent = linkUrl(r).replace('https://', '')
+    document.title = 'Checkout | TOTVS Pay'
+    if (r.paid) renderSuccess(); else renderIdentification()
+    $('coScroll').scrollTop = 0
+  }
+  function goRm() {
+    $('checkout').hidden = true
+    $('rm').hidden = false
+    document.title = 'Lançamento - TOTVS Linha RM'
+    renderGrid()
+  }
+  function restart() {
+    resetData()
+    clearInterval(timer)
+    $('expDate').value = ''; $('expTime').value = ''; $('desc').value = ''; $('maxInst').value = '1'
+    $('jobs').hidden = true; $('msgbox').hidden = true; $('anex').hidden = true
+    renderRibbon('cad'); closeMenus(); show(0); goRm()
+    if (location.hash) history.replaceState(null, '', location.pathname)
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target
+    var tab = t.closest('[data-ribbon]')
+    if (tab) { renderRibbon(tab.getAttribute('data-ribbon')); return }
+    if (t.closest('#procBtn')) {
+      if ($('procMenu').hidden) { var r = $('procBtn').getBoundingClientRect(); openMenu('procMenu', 'procBtn', r.left - 8, r.bottom + 2) } else closeMenus()
+      return
+    }
+    if (t.closest('#anexBtn')) {
+      if ($('anexMenu').hidden) { var r2 = $('anexBtn').getBoundingClientRect(); openMenu('anexMenu', 'anexBtn', r2.left - 8, 90) } else closeMenus()
+      return
+    }
+    var act = t.closest('[data-act]')
+    var a = act && act.getAttribute('data-act')
+    var inMenu = t.closest('.ctxmenu')
+    if (menuOpen() && !inMenu) closeMenus()
+    if (inMenu && !a) return
+    if (!t.closest('.datebox') && !$('calPop').hidden) { $('calPop').hidden = true; $('calBtn').classList.remove('is-open') }
+
+    var jt = t.closest('[data-jtab]'); if (jt) { jtab(jt.getAttribute('data-jtab')); return }
+    var mt = t.closest('[data-mtab]'); if (mt) { mtab(mt.getAttribute('data-mtab')); return }
+
+    if (a === 'check') { var i = +act.getAttribute('data-i'); rows[i].checked = !rows[i].checked; current = i; renderGrid(); return }
+    var rowEl = t.closest('#gbody tr.row')
+    if (rowEl && !a) { current = +rowEl.getAttribute('data-i'); renderGrid(); return }
+    if (!a) return
+
+    if (a === 'gen-link') {
+      closeMenus()
+      jobsRows = rows.filter(function (r) { return r.checked && !r.paid })
+      if (!jobsRows.length) { alertBox(rows.some(function (r) { return r.checked }) ? 'Os lançamentos selecionados já estão baixados.' : 'Selecione ao menos um lançamento para gerar o link de pagamento.'); return }
+      $('maxInst').value = '1'
+      show(1); return
+    }
+    if (a === 'open-anex') { closeMenus(); $('anex').hidden = false; renderGrid(); return }
+    if (a === 'close-anex') { closeMenus(); $('anex').hidden = true; renderGrid(); return }
+    if (a === 'msg-ok') { $('msgbox').hidden = true; $('modalBack').hidden = step === 0 && $('jobs').hidden; setHint(); return }
+    if (a === 'toggle-cal') {
+      var pop = $('calPop')
+      if (pop.hidden) { var v = $('expDate').value.split('/'); calMonth = v.length === 3 ? new Date(+v[2], +v[1] - 1, 1) : new Date(today.getFullYear(), today.getMonth(), 1); renderCal(); pop.hidden = false; act.classList.add('is-open') }
+      else { pop.hidden = true; act.classList.remove('is-open') }
+      return
+    }
+    if (a === 'cal-prev' || a === 'cal-next') { calMonth.setMonth(calMonth.getMonth() + (a === 'cal-next' ? 1 : -1)); renderCal(); return }
+    if (a === 'cal-pick') { $('expDate').value = act.getAttribute('data-d'); $('calPop').hidden = true; $('calBtn').classList.remove('is-open'); $('expTime').focus(); return }
+    if (a === 'next') { if (step === 1) show(2); else if (step === 2) show(3); return }
+    if (a === 'back') { show(1); return }
+    if (a === 'cancel') { clearInterval(timer); show(0); return }
+    if (a === 'jobs-ok') { $('jobs').hidden = true; $('modalBack').hidden = true; var withLink = rows.findIndex(function (r) { return r.hasLink && !r.paid && jobsRows.indexOf(r) >= 0 }); if (withLink >= 0 && !rows[current].hasLink) current = withLink; renderGrid(); return }
+    if (a === 'open-checkout') { goCheckout(rows[current]); return }
+    if (a === 'back-rm') { goRm(); return }
+    if (a === 'restart') { restart(); return }
+    if (a === 'co-continue') { readIdentification(); renderCard(); $('coScroll').scrollTop = 0; return }
+    if (a === 'co-edit') { renderIdentification(); return }
+    if (a === 'co-pay') {
+      if ($('payBtn').classList.contains('is-busy')) return
+      if (!cardReady()) { fillTestCard(); return }
+      pay(); return
+    }
+  })
+  $('gbody').addEventListener('contextmenu', function (e) {
+    var tr = e.target.closest('tr.row'); if (!tr) return
+    e.preventDefault(); current = +tr.getAttribute('data-i'); renderGrid()
+    openMenu('procMenu', 'procBtn', e.clientX, e.clientY)
+  })
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { if (menuOpen()) closeMenus(); else if (!$('calPop').hidden) $('calPop').hidden = true; else if (step === 1 || step === 2) show(0) }
+    if (e.key === 'Enter' && (step === 1 || step === 2) && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('nextBtn').click() }
+    if (e.key === ' ' && $('checkout').hidden && step === 0 && $('jobs').hidden && document.activeElement === document.body) { e.preventDefault(); rows[current].checked = !rows[current].checked; renderGrid() }
+  })
+
+  $('liqDate').textContent = fmtDate(today)
+  show(0)
+  renderGrid()
+})()
+</script>
+<script src="experience-switch.js?v=1" defer></script>
+</body>
+</html>

@@ -10,6 +10,7 @@ const COMPACT = [
   { id: 'educacional', kicker: 'TOTVS', title: 'Educacional', text: 'Mensalidades por Pix, cartão e boleto.', cyan: false },
   { id: 'construcao', kicker: 'TOTVS', title: 'Construção', text: 'Pagamentos no dia a dia da obra.', cyan: false },
   { id: 'winthor', kicker: 'TOTVS', title: 'Winthor', text: 'Recebimentos integrados ao ERP.', cyan: false },
+  { id: 'rm', kicker: 'TOTVS', title: 'RM', text: 'Link de pagamento direto do lançamento.', cyan: false },
   { id: 'suri', kicker: 'Suri', title: 'Suri Shop', text: 'Compra e pagamento pela loja da Suri.', cyan: false },
 ] as const
 
